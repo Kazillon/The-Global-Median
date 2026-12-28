@@ -87,6 +87,9 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 <input id="tagBackground" type="color" value="#071a2b">
 <input id="tagBorder" type="color" value="#bedef8">
 <input id="tagSize" type="range" min="14" max="30" value="20">
+<input id="fade" type="range" min="0" max="100" value="100">
+<input id="showLogo" type="checkbox" checked>
+<input id="showFade" type="checkbox" checked>
 </div>
 <script>
 (()=>{
@@ -121,6 +124,7 @@ function draw(){
  drawElements();
  if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-117,54,54)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(105,H-90,25,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 15px Manrope';ctx.fillText('TGM',88,H-85)}}
  const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');const descSize=Number(value('descriptionSize')||19);ctx.font='500 '+descSize+'px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 '+descSize+'px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
+ drawBuiltinSelection();
 }
 function elementBounds(e){return{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h}}
 function rotatePoint(x,y,e,angle){const c=Math.cos(angle),s=Math.sin(angle),dx=x-e.x,dy=y-e.y;return{x:e.x+dx*c-dy*s,y:e.y+dx*s+dy*c}}
