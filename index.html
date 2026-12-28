@@ -151,6 +151,27 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 @media(max-width:760px){.topbar{height:104px;padding:55px 14px 9px;align-items:flex-end}.brand{gap:10px}.mark{width:39px;height:39px}.mark img{width:34px!important;height:34px!important}.brand-name{font-size:12px}.top-meta{display:none}.dynamic-island{top:8px;width:184px;height:43px}.dynamic-island:hover,.dynamic-island:focus-within,.dynamic-island.is-open{width:calc(100vw - 18px);height:59px}.island-expanded{gap:7px}.island-brand{font-size:8px;gap:5px}.island-actions{gap:1px}.island-btn{font-size:9px;padding:7px 8px}.island-btn.export{padding-inline:10px}.workspace{padding:13px;gap:13px}.stage{min-height:0;order:0}.canvas-wrap{padding:8px}.right-panel .panel-body{grid-template-columns:1fr}.settings-pop{top:58px}.cursor-glow{display:none}}
 @media(prefers-reduced-motion:reduce){.dynamic-island,.island-expanded,.island-idle i,.tool,.panel{transition:none!important;animation:none!important}.cursor-glow{display:none}}
 </style>
+
+<style id="independent-panel-scrolling">
+@media(min-width:761px){
+ html,body{height:100%;min-height:0;overflow:hidden}
+ body{overscroll-behavior:none}
+ .app{height:100dvh;min-height:0;overflow:hidden}
+ .topbar{flex:0 0 78px;position:relative;top:auto}
+ .workspace{flex:1 1 auto;height:auto;min-height:0;overflow:hidden;align-items:stretch}
+ .left-panel,.right-panel{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(130,190,238,.35) transparent;scroll-padding-top:12px}
+ .left-panel::-webkit-scrollbar,.right-panel::-webkit-scrollbar{width:6px}
+ .left-panel::-webkit-scrollbar-thumb,.right-panel::-webkit-scrollbar-thumb{background:rgba(130,190,238,.28);border-radius:20px}
+ .panel-head{position:sticky;top:0;z-index:4;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+ .stage{min-height:0;align-self:start;position:sticky;top:0}
+}
+@media(max-width:760px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ .app{height:auto;min-height:100dvh;overflow:visible}
+ .workspace{height:auto;min-height:0;overflow:visible}
+ .left-panel,.right-panel{height:auto;max-height:none;overflow:visible}
+}
+</style>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><canvas id="particleField" aria-hidden="true"></canvas><canvas id="starfield" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -256,7 +277,7 @@ function draw(){
  if(state.showLabel&&state.label.trim()){ctx.save();ctx.font='700 23px Arial';const w=ctx.measureText(state.label.toUpperCase()).width+48;ctx.fillStyle=state.labelColor;roundRect(ctx,W-76-w,62,w,52,5);ctx.fill();ctx.fillStyle=state.labelTextColor;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(state.label.toUpperCase(),W-76-w/2,88);ctx.restore()}
  ctx.save();ctx.textAlign='left';ctx.textBaseline='top';const titleFont=`800 ${state.headlineSize}px Arial, sans-serif`;const lines=wrap(state.headline,1120,titleFont);ctx.font=titleFont;ctx.fillStyle=state.headlineColor;let y=H-318;lines.slice(0,3).forEach(line=>{ctx.fillText(line,78,y);y+=state.headlineSize*1.12});ctx.restore();
  // Logo is fixed to the lower left. Text mark is used until the official image is uploaded.
- ctx.save();if(state.logo){const maxW=150,maxH=100,s=Math.min(maxW/state.logo.width,maxH/state.logo.height);ctx.drawImage(state.logo,78,H-112,state.logo.width*s,state.logo.height*s)}else{ctx.fillStyle='#fff';ctx.font='900 33px Arial';ctx.fillText('TGM',78,H-86);ctx.fillStyle='#ffffffaa';ctx.fillRect(78,H-43,72,2)}ctx.fillStyle=state.descriptionColor;ctx.font='500 20px Arial';ctx.textBaseline='middle';const descLines=wrap(state.description,950,'500 20px Arial');descLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,258,H-83+i*27));ctx.restore();
+ ctx.save();if(state.logo){const maxW=450,maxH=300,s=Math.min(maxW/state.logo.width,maxH/state.logo.height);const logoW=state.logo.width*s,logoH=state.logo.height*s;ctx.drawImage(state.logo,78,H-220,logoW,logoH)}else{ctx.fillStyle='#fff';ctx.font='900 33px Arial';ctx.fillText('TGM',78,H-86);ctx.fillStyle='#ffffffaa';ctx.fillRect(78,H-43,72,2)}ctx.fillStyle=state.descriptionColor;ctx.font='500 20px Arial';ctx.textBaseline='middle';const descLines=wrap(state.description,950,'500 20px Arial');descLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,558,H-88+i*27));ctx.restore();
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function drawObject(o){ctx.save();ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.width||7;ctx.lineCap='round';ctx.lineJoin='round';if(o.type==='text'||o.type==='box'){if(o.type==='box'){ctx.globalAlpha=.86;roundRect(ctx,o.x,o.y,o.w||380,o.h||110,8);ctx.fill();ctx.globalAlpha=1}ctx.font=`700 ${o.size||40}px Arial`;ctx.fillStyle=o.type==='box'?'#fff':o.color;const lines=wrap(o.text||'TEXT',o.w||500,`700 ${o.size||40}px Arial`);lines.slice(0,4).forEach((line,i)=>ctx.fillText(line,o.x+ (o.type==='box'?20:0),o.y+(o.type==='box'?18:0)+i*(o.size||40)*1.2))}else{ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+(o.w||220),o.y+(o.h||0));if(o.type==='arrow'){const ang=Math.atan2(o.h||0,o.w||220),len=32;ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang-.5),o.y+(o.h||0)-len*Math.sin(ang-.5));ctx.moveTo(o.x+(o.w||220),o.y+(o.h||0));ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang+.5),o.y+(o.h||0)-len*Math.sin(ang+.5))}ctx.stroke()}if(state.selected===o.id){ctx.setLineDash([9,7]);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(o.x-10,o.y-10,(o.w||220)+20,(o.h||70)+20)}ctx.restore()}
