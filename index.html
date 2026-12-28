@@ -154,7 +154,7 @@ function resizeElement(e,handle,x,y,original){
  let left=original.x,top=original.y,r=right,bt=bottom;
  if(handle.includes('w'))left=Math.min(x,right-24);if(handle.includes('e'))r=Math.max(x,left+24);
  if(handle.includes('n'))top=Math.min(y,bottom-24);if(handle.includes('s'))bt=Math.max(y,top+24);
- if(e.type==='text'){e.size=Math.max(14,Math.min(180,bt-top));e.x=(left+r)/2;e.y=(top+bt)/2}
+ if(e.type==='text'){const ratio=handle==='e'||handle==='w'?(r-left)/original.w:(bt-top)/original.h;e.size=Math.max(14,Math.min(180,original.size*ratio));e.x=(left+r)/2;e.y=(top+bt)/2}
  else{e.x=(left+r)/2;e.y=(top+bt)/2;e.w=r-left;e.h=bt-top;if(e.type==='line')e.h=Math.max(8,e.h)}
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
@@ -169,7 +169,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(selected>=0){const b=elementBounds(elements[selected]);handle=hitHandle(x,y,b);if(handle)hit=selected}
  if(hit<0){for(let i=elements.length-1;i>=0;i--){if(pointInBounds(x,y,elementBounds(elements[i]),8)){hit=i;break}}}
  selected=hit;dragging=null;
- if(hit>=0){const o=elements[hit],b=elementBounds(o);dragging={mode:handle?'resize':'move',handle,x,y,ox:o.x,oy:o.y,box:b};canvas.setPointerCapture(e.pointerId)}
+ if(hit>=0){const o=elements[hit],b=elementBounds(o);dragging={mode:handle?'resize':'move',handle,x,y,ox:o.x,oy:o.y,box:b,originalSize:o.size};canvas.setPointerCapture(e.pointerId)}
  syncElementControls();draw()
 });
 canvas.addEventListener('pointermove',e=>{
