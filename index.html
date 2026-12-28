@@ -281,6 +281,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
  .workspace{padding-top:84px!important}
 }
 </style>
+
+<style id="preview-navy-fix">
+.canvas-frame{background:radial-gradient(ellipse at 52% 30%,#173f68 0%,#0b2541 48%,#050e1b 100%)!important}
+#artboard{background:linear-gradient(135deg,#102f50 0%,#0a2038 52%,#030a14 100%)!important}
+</style>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><canvas id="particleField" aria-hidden="true"></canvas><canvas id="starfield" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -378,7 +383,7 @@ $('logoUpload').addEventListener('change',e=>imageFromFile(e.target.files[0],img
 function wrap(text,maxWidth,font){ctx.font=font;const words=String(text||'').split(/\s+/);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
 function draw(){
  const W=1600,H=900;ctx.clearRect(0,0,W,H);
- if(state.bg){const im=state.bg,scale=Math.max(W/im.width,H/im.height)*state.zoom/100,iw=im.width*scale,ih=im.height*scale;const x=(W-iw)*state.posX/100,y=(H-ih)*state.posY/100;ctx.save();ctx.filter=`saturate(${state.saturation}%) brightness(${state.brightness}%) contrast(${state.contrast}%) blur(${state.blur}px)`;ctx.drawImage(im,x,y,iw,ih);ctx.restore()}else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#102b49');g.addColorStop(.48,'#091b30');g.addColorStop(1,'#040b16');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const glow=ctx.createRadialGradient(W*.52,H*.28,10,W*.52,H*.28,W*.72);glow.addColorStop(0,'rgba(80,157,224,.22)');glow.addColorStop(1,'rgba(8,22,40,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(151,202,245,.09)';ctx.lineWidth=1;for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.fillStyle='rgba(194,222,248,.5)';ctx.font='600 17px Arial';ctx.textAlign='center';ctx.fillText('UPLOAD A BACKGROUND IMAGE TO BEGIN',W/2,H*.28);ctx.textAlign='left'}
+ if(state.bg){const im=state.bg,scale=Math.max(W/im.width,H/im.height)*state.zoom/100,iw=im.width*scale,ih=im.height*scale;const x=(W-iw)*state.posX/100,y=(H-ih)*state.posY/100;ctx.save();ctx.filter=`saturate(${state.saturation}%) brightness(${state.brightness}%) contrast(${state.contrast}%) blur(${state.blur}px)`;ctx.drawImage(im,x,y,iw,ih);ctx.restore()}else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#174875');g.addColorStop(.48,'#0b2744');g.addColorStop(1,'#030a14');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);const glow=ctx.createRadialGradient(W*.52,H*.28,10,W*.52,H*.28,W*.72);glow.addColorStop(0,'rgba(72,157,238,.34)');glow.addColorStop(1,'rgba(8,22,40,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(151,202,245,.09)';ctx.lineWidth=1;for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.fillStyle='rgba(194,222,248,.5)';ctx.font='600 17px Arial';ctx.textAlign='center';ctx.fillText('UPLOAD A BACKGROUND IMAGE TO BEGIN',W/2,H*.28);ctx.textAlign='left'}
  // Added design elements sit above the photo but beneath the permanent fade and branding.
  state.objects.forEach(o=>drawObject(o));
  // Subtle top vignette and permanent bottom fade
