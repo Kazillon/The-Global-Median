@@ -187,6 +187,7 @@ function renderToolbar(){
  }else if(target==='logo'){html+='<button data-action="toggleLogo">'+(value('showLogo')?'Hide logo':'Show logo')+'</button><span class="tool-label">Drag to reposition</span>'}
  else if(target==='fade'){html+='<button data-action="toggleFade">'+(value('showFade')?'Hide fade':'Show fade')+'</button><input type="range" data-prop="fade" min="0" max="100" value="'+value('fade')+'"><span class="tool-label">Strength</span>'}
  else if(e){html+='<input type="color" data-prop="elementColor" aria-label="Outline colour" value="'+e.color+'"><input type="range" data-prop="elementSize" min="14" max="180" value="'+e.size+'"><input type="range" data-prop="elementWidth" min="1" max="24" value="'+e.width+'">';if(e.type==='rect'||e.type==='circle')html+='<label class="tool-label"><input type="checkbox" data-prop="fillEnabled" '+(e.fillEnabled?'checked':'')+'> Fill</label><input type="color" data-prop="fillColor" aria-label="Fill colour" value="'+(e.fillColor||e.color)+'">';if(e.type==='text')html+='<input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'">';html+='<button data-action="delete" title="Delete this element">Delete</button>'}
+ bar.innerHTML=html;
 }
 function escapeAttr(v){return String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 $('contextToolbar').addEventListener('input',ev=>{
