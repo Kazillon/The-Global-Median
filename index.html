@@ -302,7 +302,20 @@ canvas.addEventListener('pointermove',e=>{
   draw();return;
  }
  const o=elements[selected];if(!o)return;
- if(dragging.mode==='move'){o.x=dragging.ox+x-dragging.x;o.y=dragging.oy+y-dragging.y;snapGuides=[];const snap=12;if(Math.abs(o.x-800)<snap){o.x=800;snapGuides.push({axis:'x',value:800})}if(Math.abs(o.y-450)<snap){o.y=450;snapGuides.push({axis:'y',value:450})}}
+ if(dragging.mode==='move'){
+ o.x=dragging.ox+x-dragging.x;
+ o.y=dragging.oy+y-dragging.y;
+ snapGuides=[];
+ const snap=12;
+ if(Math.abs(o.x-800)<snap){o.x=800;snapGuides.push({axis:'x',value:800});}
+ if(Math.abs(o.y-450)<snap){o.y=450;snapGuides.push({axis:'y',value:450});}
+ for(let i=0;i<elements.length;i++){
+  if(i===selected||elements[i].visible===false)continue;
+  const other=elements[i];
+  if(Math.abs(o.x-other.x)<snap){o.x=other.x;snapGuides.push({axis:'x',value:other.x});}
+  if(Math.abs(o.y-other.y)<snap){o.y=other.y;snapGuides.push({axis:'y',value:other.y});}
+ }
+}
  else if(dragging.mode==='rotate'){o.rotation=dragging.rotation+Math.atan2(y-o.y,x-o.x)-dragging.startAngle}
  else if(dragging.mode==='endpoint1'||dragging.mode==='endpoint2'){
   const p=rotatePoint(x,y,{x:dragging.ox,y:dragging.oy},-(dragging.rotation||0)),a=dragging.mode==='endpoint1'?p:dragging.lineStart,b=dragging.mode==='endpoint2'?p:dragging.lineEnd;
