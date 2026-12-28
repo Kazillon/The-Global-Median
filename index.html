@@ -172,11 +172,37 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
  .left-panel,.right-panel{height:auto;max-height:none;overflow:visible}
 }
 </style>
+
+<style id="centered-brand-island">
+.topbar{display:none!important}
+.app{padding-top:0!important}
+.workspace{padding-top:116px!important}
+.dynamic-island{width:340px;height:91px;top:15px;padding:0 20px;border-radius:29px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dynamic-island:hover,.dynamic-island:focus-within,.dynamic-island.is-open{width:min(570px,calc(100vw - 28px));height:66px;border-radius:34px}
+.island-idle{position:relative;inset:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:100%;opacity:1;transform:none;transition:opacity .2s,transform .35s}
+.island-closed-title{font-size:14px;font-weight:800;letter-spacing:.13em;line-height:1.25;color:#eff7ff;text-shadow:0 1px 18px #79bfff22;white-space:nowrap}
+.island-closed-subtitle{font-size:8px;font-weight:700;letter-spacing:.25em;color:#a8c4df;line-height:1.3}
+.island-closed-hint{margin-top:5px;font-size:7px;font-weight:600;letter-spacing:.17em;color:#7695b5;line-height:1.2}
+.dynamic-island:hover .island-idle,.dynamic-island:focus-within .island-idle,.dynamic-island.is-open .island-idle{opacity:0;transform:scale(.94) translateY(-4px);position:absolute}
+.island-expanded{gap:14px}
+@media(max-width:760px){
+ .workspace{padding-top:104px!important}
+ .dynamic-island{top:9px;width:300px;height:82px;max-width:calc(100vw - 22px);border-radius:25px}
+ .dynamic-island:hover,.dynamic-island:focus-within,.dynamic-island.is-open{width:calc(100vw - 18px);height:59px}
+ .island-closed-title{font-size:12px;letter-spacing:.11em}
+ .island-closed-subtitle{font-size:7px}
+ .island-closed-hint{font-size:6px;margin-top:4px}
+}
+</style>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><canvas id="particleField" aria-hidden="true"></canvas><canvas id="starfield" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <div class="dynamic-island" id="dynamicIsland">
- <div class="island-idle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="island-idle">
+ <span class="island-closed-title">THE GLOBAL MEDIAN</span>
+ <span class="island-closed-subtitle">NEWSROOM STUDIO</span>
+ <span class="island-closed-hint">HOVER FOR MORE OPTIONS</span>
+</div>
  <div class="island-expanded">
   <div class="island-brand"><span class="island-dot"></span><span>TGM STUDIO</span></div>
   <div class="island-sep"></div>
@@ -185,10 +211,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 </div>
 <div class="settings-pop" id="settingsPop"><h3>Site preferences</h3><label class="pref"><span>Shooting stars</span><input id="prefStars" type="checkbox" checked></label><label class="pref"><span>Reduce motion</span><input id="prefMotion" type="checkbox"></label><label class="pref"><span>Preview background</span><select id="prefBackdrop"><option value="glass">Blue glass</option><option value="midnight">Midnight</option></select></label><div class="hint">Preferences are saved on this device.</div></div>
 <div class="app">
-<header class="topbar">
- <div class="brand"><div class="mark"><img src="./TMGLOGO%20(1).png" alt="The Global Median logo"></div><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">Newsroom studio</div></div></div>
- <div class="top-meta"><span class="status" id="saveStatus">LOCAL WORKSPACE</span><button id="exportBtn" type="button" hidden></button></div>
-</header>
 <main class="workspace">
  <aside class="panel left-panel">
   <div class="panel-head"><h2>Content & background</h2></div>
