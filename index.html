@@ -31,7 +31,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 <div class="shell">
 <header class="topbar">
  <div class="brand"><img src="./TMGLOGO%20(1).png" alt="TGM globe"><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">NEWSROOM STUDIO</div></div></div>
- <div class="top-actions"><span class="status">16:9 EDITOR · PNG OUTPUT</span><button class="btn" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn">Export PNG ↗</button></div>
+ <div class="top-actions"><span class="status">16:9 EDITOR · PNG OUTPUT</span><button class="btn" id="savePresetBtn">Save as preset</button><button class="btn" id="loadPresetBtn">Load preset</button><button class="btn" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn">Export PNG ↗</button></div>
 </header>
 <main class="layout">
 <section class="panel">
@@ -270,6 +270,25 @@ canvas.addEventListener('pointerup',()=>dragging=null);canvas.addEventListener('
 $('backgroundInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{background=img;offsetX=0;offsetY=0;$('imageName').textContent=file.name;draw();URL.revokeObjectURL(url)};img.onerror=()=>{$('imageName').textContent='Could not load this image';URL.revokeObjectURL(url)};img.src=url});
 logo.onload=draw;
 $('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)},'image/png')});
+function presetBackgroundData(){
+ if(!background)return Promise.resolve(null);
+ const c=document.createElement('canvas');const scale=Math.min(1600/background.width,900/background.height,1);c.width=Math.max(1,Math.round(background.width*scale));c.height=Math.max(1,Math.round(background.height*scale));c.getContext('2d').drawImage(background,0,0,c.width,c.height);return Promise.resolve(c.toDataURL('image/jpeg',.86));
+}
+$('savePresetBtn').addEventListener('click',async()=>{
+ const name=prompt('Name this preset:');if(!name||!name.trim())return;
+ try{const presets=JSON.parse(localStorage.getItem('tgm-presets')||'{}');const settings={};ids.forEach(id=>settings[id]=value(id));presets[name.trim()]={settings,elements:JSON.parse(JSON.stringify(elements)),offsetX,offsetY,background:await presetBackgroundData()};localStorage.setItem('tgm-presets',JSON.stringify(presets));alert('Preset "'+name.trim()+'" saved on this device.')}
+ catch(err){alert('Could not save this preset. The background image may be too large for browser storage.')}
+});
+$('loadPresetBtn').addEventListener('click',()=>{
+ let presets;try{presets=JSON.parse(localStorage.getItem('tgm-presets')||'{}')}catch(err){presets={}}
+ const names=Object.keys(presets);if(!names.length){alert('No saved presets yet.');return}
+ const choice=prompt('Enter the number of the preset to load:\n'+names.map((n,i)=>(i+1)+'. '+n).join('\n'));if(choice===null)return;
+ const index=Number(choice)-1;if(!Number.isInteger(index)||index<0||index>=names.length){alert('That preset number is not valid.');return}
+ const preset=presets[names[index]];ids.forEach(id=>{if(preset.settings&&Object.prototype.hasOwnProperty.call(preset.settings,id)){const el=$(id);if(el.type==='checkbox')el.checked=!!preset.settings[id];else el.value=preset.settings[id]}});
+ elements=Array.isArray(preset.elements)?preset.elements:[];selected=-1;activeTarget=null;dragging=null;offsetX=Number(preset.offsetX)||0;offsetY=Number(preset.offsetY)||0;$('imageName').textContent=preset.background?'Preset background loaded':'No background selected';$('backgroundInput').value='';syncElementControls();draw();
+ if(preset.background){const img=new Image();img.onload=()=>{background=img;draw()};img.onerror=()=>{background=null;draw();alert('The preset background could not be loaded.')};img.src=preset.background}else{background=null;draw()}
+});
+
 $('resetBtn').addEventListener('click',()=>{background=null;offsetX=0;offsetY=0;elements=[];selected=-1;syncElementControls();ids.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=id==='showLogo'||id==='showFade';else if(el.type==='color')el.value=({headlineColor:'#ffffff',descriptionColor:'#e4edf5',tagColor:'#ffffff',tagBackground:'#071a2b',tagBorder:'#bedef8',elementColor:'#ffffff'})[id]||'#ffffff';else if(el.tagName==='TEXTAREA'||el.type==='text')el.value='';else el.value=({saturation:100,brightness:100,contrast:100,zoom:100,headlineSize:76,fade:100,tagSize:20,descriptionSize:19,elementSize:42,elementWidth:6})[id]??el.value});$('headline').value='A clearer view of the stories shaping our world.';$('description').value='Independent coverage. A global perspective.';$('tag').value='BREAKING NEWS';$('imageName').textContent='No background selected';$('backgroundInput').value='';draw()});
 $('centerImage').addEventListener('click',()=>{offsetX=0;offsetY=0;$('zoom').value=100;$('zoomValue').textContent='100%';draw()});
 $('clearText').addEventListener('click',()=>{elements=elements.filter(e=>e.type!=='text');selected=-1;activeTarget=null;dragging=null;syncElementControls();draw()});
