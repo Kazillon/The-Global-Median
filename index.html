@@ -96,7 +96,7 @@ const logo=new Image();logo.src='./TMGLOGO%20(1).png';
 let background=null,offsetX=0,offsetY=0;
 const ids=['headline','description','tag','saturation','brightness','contrast','zoom','headlineSize','headlineColor','descriptionColor','fade','showLogo','showFade','tagColor','tagBackground','tagBorder','tagSize','elementText','elementColor','elementSize','elementWidth'];
 let elements=[],selected=-1,dragging=null;
-function addElement(type){const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',size:42,width:6,w:type==='text'?300:320,h:type==='arrow'?70:type==='line'?8:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
+function addElement(type){const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',size:42,width:6,w:type==='text'?420:320,h:type==='text'?110:type==='arrow'?70:type==='line'?8:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
 function syncElementControls(){const e=elements[selected];$('elementStatus').textContent=e?'Selected: '+e.type:'No element selected';$('elementText').value=e&&e.type==='text'?e.text:'';$('elementText').disabled=!e||e.type!=='text';if(e){$('elementColor').value=e.color;$('elementSize').value=e.size;$('elementWidth').value=e.width;$('elementSizeValue').textContent=e.size+'px';$('elementWidthValue').textContent=e.width+'px'}}
 function value(id){return $(id).type==='checkbox'?$(id).checked:$(id).value}
 function wrap(text,maxWidth,font){ctx.font=font;const words=(text||'').trim().split(/\s+/).filter(Boolean);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
@@ -122,21 +122,17 @@ function draw(){
  if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-117,54,54)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(105,H-90,25,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 15px Manrope';ctx.fillText('TGM',88,H-85)}}
  const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');ctx.font='500 19px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 19px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
 }
-function elementBounds(e){
- if(e.type==='text'){ctx.save();ctx.font='800 '+e.size+'px Manrope,Arial';const w=Math.max(24,ctx.measureText(e.text||'Text').width);ctx.restore();return{x:e.x-w/2,y:e.y-e.size*.68,w,h:e.size*1.36}}
- return{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h}
-}
+function elementBounds(e){return{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h}}
 function handlePoints(b){return{nw:[b.x,b.y],n:[b.x+b.w/2,b.y],ne:[b.x+b.w,b.y],e:[b.x+b.w,b.y+b.h/2],se:[b.x+b.w,b.y+b.h],s:[b.x+b.w/2,b.y+b.h],sw:[b.x,b.y+b.h],w:[b.x,b.y+b.h/2]}}
 function drawElements(){
  elements.forEach((e,i)=>{
   ctx.save();ctx.strokeStyle=e.color;ctx.fillStyle=e.color;ctx.lineWidth=e.width;ctx.lineCap='round';ctx.lineJoin='round';
-  if(e.type==='text'){ctx.font='800 '+e.size+'px Manrope,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.text||'Text',e.x,e.y)}
+  if(e.type==='text'){ctx.font='800 '+e.size+'px Manrope,Arial';ctx.textAlign='center';ctx.textBaseline='middle';const lines=wrap(e.text||'Text',Math.max(24,e.w),'800 '+e.size+'px Manrope,Arial');const lh=e.size*1.15,start=e.y-(lines.length-1)*lh/2;lines.forEach((line,n)=>ctx.fillText(line,e.x,start+n*lh))}
   else if(e.type==='rect'){ctx.strokeRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h)}
-  else if(e.type==='line'){ctx.beginPath();ctx.moveTo(e.x-e.w/2,e.y);ctx.lineTo(e.x+e.w/2,e.y);ctx.stroke()}
-  else if(e.type==='arrow'){
-   const sx=e.x-e.w/2+e.width,ex=e.x+e.w/2-e.width,ey=e.y,head=Math.min(28,Math.max(12,e.h*.42));
-   ctx.beginPath();ctx.moveTo(sx,ey);ctx.lineTo(ex,ey);ctx.stroke();
-   ctx.beginPath();ctx.moveTo(ex-head,ey-head);ctx.lineTo(ex,ey);ctx.lineTo(ex-head,ey+head);ctx.stroke()
+  else if(e.type==='line'||e.type==='arrow'){
+   const sx=e.x-e.w/2,sy=e.y-e.h/2,ex=e.x+e.w/2,ey=e.y+e.h/2;
+   ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
+   if(e.type==='arrow'){const angle=Math.atan2(ey-sy,ex-sx),head=Math.min(38,Math.max(16,Math.min(Math.abs(e.w),Math.abs(e.h)||e.w)*.32));ctx.beginPath();ctx.moveTo(ex-head*Math.cos(angle-.55),ey-head*Math.sin(angle-.55));ctx.lineTo(ex,ey);ctx.lineTo(ex-head*Math.cos(angle+.55),ey-head*Math.sin(angle+.55));ctx.stroke()}
   }
   if(i===selected){
    const b=elementBounds(e),handles=handlePoints(b),hs=11;
@@ -150,12 +146,13 @@ function drawElements(){
 function pointInBounds(x,y,b,pad=0){return x>=b.x-pad&&x<=b.x+b.w+pad&&y>=b.y-pad&&y<=b.y+b.h+pad}
 function hitHandle(x,y,b){const points=handlePoints(b);for(const [name,p] of Object.entries(points)){if(Math.abs(x-p[0])<=13&&Math.abs(y-p[1])<=13)return name}return null}
 function resizeElement(e,handle,x,y,original){
- const right=original.x+original.w,bottom=original.y+original.h,cx=original.x+original.w/2,cy=original.y+original.h/2;
+ const min=24,right=original.x+original.w,bottom=original.y+original.h;
  let left=original.x,top=original.y,r=right,bt=bottom;
- if(handle.includes('w'))left=Math.min(x,right-24);if(handle.includes('e'))r=Math.max(x,left+24);
- if(handle.includes('n'))top=Math.min(y,bottom-24);if(handle.includes('s'))bt=Math.max(y,top+24);
- if(e.type==='text'){const ratio=handle==='e'||handle==='w'?(r-left)/original.w:(bt-top)/original.h;e.size=Math.max(14,Math.min(180,original.size*ratio));e.x=(left+r)/2;e.y=(top+bt)/2}
- else{e.x=(left+r)/2;e.y=(top+bt)/2;e.w=r-left;e.h=bt-top;if(e.type==='line')e.h=Math.max(8,e.h)}
+ if(handle.includes('w'))left=Math.min(x,right-min);if(handle.includes('e'))r=Math.max(x,left+min);
+ if(handle.includes('n'))top=Math.min(y,bottom-min);if(handle.includes('s'))bt=Math.max(y,top+min);
+ const nw=r-left,nh=bt-top,scale=Math.sqrt((nw/original.w)*(nh/original.h));
+ e.x=(left+r)/2;e.y=(top+bt)/2;e.w=nw;e.h=nh;
+ if(e.type==='text')e.size=Math.max(14,Math.min(180,original.size*scale));
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 ids.forEach(id=>$(id).addEventListener('input',()=>{const out=$(id+'Value');if(out){const unit=id==='headlineSize'?'px':'%';out.textContent=value(id)+unit}draw()}));
