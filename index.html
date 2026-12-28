@@ -16,15 +16,8 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 @media(max-width:720px){.shell{padding:10px}.layout{height:auto;min-height:0}.layout>.panel:not(.stage){height:auto;max-height:none}.layout>.panel:not(.stage)>.panel-body,.layout>.panel:not(.stage)>.right-body{overflow:visible;flex:initial}.topbar{height:auto;min-height:64px;padding:12px;border-radius:16px}.brand-sub,.status{display:none}.brand-name{font-size:11px}.top-actions{gap:6px}.btn{padding:9px 10px;font-size:10px}.layout{grid-template-columns:1fr}.stage{grid-row:1}.right-panel{grid-column:auto}.right-body{grid-template-columns:1fr}.panel{border-radius:16px}}
 
 .canvas-wrap{position:relative}
-.context-toolbar{position:absolute;z-index:5;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;max-width:calc(100% - 20px);padding:9px 12px;border:1px solid #8dcaff55;border-radius:999px;background:rgba(5,19,33,.91);backdrop-filter:blur(18px);box-shadow:0 12px 35px #0008;color:#edf6ff;font-size:11px;white-space:nowrap;overflow-x:auto}
-.context-toolbar[hidden]{display:none}
-.context-toolbar .tool-label{font-size:10px;color:#9ebbd4;font-weight:700}
-.context-toolbar input[type=text]{width:180px;min-width:90px;border:1px solid #8db9dc44;border-radius:8px;background:#071827;color:#fff;padding:7px 9px;font-size:11px}
-.context-toolbar input[type=color]{width:27px;height:27px;padding:1px;border:1px solid #8db9dc44;border-radius:7px;background:#071827}
-.context-toolbar input[type=range]{width:88px;accent-color:#69baff}
-.context-toolbar select{max-width:115px;background:#071827;color:#fff;border:1px solid #8db9dc44;border-radius:8px;padding:7px;font-size:10px}
-.context-toolbar button{border:0;border-radius:8px;background:#ffffff12;color:#dcecff;padding:7px 9px;font-size:10px}
-.context-toolbar button:hover{background:#5aafff30}
+.context-toolbar{left:50%;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:12px 14px;border:1px solid #8dcaff55;border-radius:18px;background:rgba(5,19,33,.95);backdrop-filter:blur(20px);box-shadow:0 12px 35px #0008;color:#edf6ff;font-size:11px;white-space:normal;overflow:visible}.context-toolbar[hidden]{display:none}.tool-heading{display:flex;align-items:center;gap:9px;padding:0 2px 8px;border-bottom:1px solid #8dcaff24}.tool-target{font-size:10px;font-weight:800;letter-spacing:.12em;color:#dff1ff}.tool-hint,.tool-note{font-size:10px;color:#809bb4}.tool-groups{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}.tool-group{display:flex;flex-direction:column;gap:7px;min-width:0;padding-right:14px;border-right:1px solid #8dcaff24}.tool-group:last-child{padding-right:0;border-right:0}.tool-group-title{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#79a8ce}.tool-group-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tool-control{display:flex;align-items:center;gap:6px;color:#b8cde0;font-size:10px;white-space:nowrap}.tool-control input[type=color]{width:27px;height:25px;padding:1px;border:1px solid #8db9dc44;border-radius:7px;background:#071827}.tool-control input[type=text]{width:170px;min-width:110px;border:1px solid #8db9dc44;border-radius:8px;background:#071827;color:#fff;padding:7px 9px;font-size:11px}.tool-range{display:grid;grid-template-columns:auto 86px;gap:6px}.tool-range input{width:86px;accent-color:#69baff}.tool-check{display:flex;align-items:center;gap:6px;color:#b8cde0;font-size:10px}.tool-check input{accent-color:#69baff}.tool-actions{display:flex;align-items:flex-end;padding-left:2px}.tool-delete{border:1px solid #e58c8c44!important;background:#b73b3b20!important;color:#ffc0c0!important;border-radius:8px;padding:8px 10px;font-size:10px}.tool-delete:hover{background:#b73b3b44!important}.context-toolbar button:not(.tool-delete){border:1px solid #8db9dc33;border-radius:8px;background:#ffffff0c;color:#dcecff;padding:7px 10px;font-size:10px}.context-toolbar button:not(.tool-delete):hover{background:#5aafff30}
+@media(max-width:700px){.context-toolbar{max-height:45%;overflow:auto}.tool-groups{gap:10px}.tool-group{border-right:0;padding-right:0;border-bottom:1px solid #8dcaff24;padding-bottom:8px}.tool-control input[type=text]{width:125px}}
 </style>
 </head>
 <body>
@@ -176,17 +169,32 @@ function drawBuiltinSelection(){
 function renderToolbar(){
  const bar=$('contextToolbar');if(!activeTarget&&!elements[selected]){bar.hidden=true;return}
  bar.hidden=false;
- const target=activeTarget||'element',e=elements[selected];
- const textTargets=['headline','description','tag'];
- let html='<span class="tool-label">'+target.toUpperCase()+'</span>';
+ const target=activeTarget||'element',e=elements[selected],textTargets=['headline','description','tag'];
+ const group=(name,content)=>'<div class="tool-group"><span class="tool-group-title">'+name+'</span><div class="tool-group-controls">'+content+'</div></div>';
+ const color=(prop,label,val)=>'<label class="tool-control"><span>'+label+'</span><input type="color" data-prop="'+prop+'" aria-label="'+label+'" value="'+val+'"></label>';
+ const range=(prop,label,min,max,val)=>'<label class="tool-control tool-range"><span>'+label+'</span><input type="range" data-prop="'+prop+'" min="'+min+'" max="'+max+'" value="'+val+'"></label>';
+ let html='<div class="tool-heading"><span class="tool-target">'+target.toUpperCase()+'</span><span class="tool-hint">Selected element</span></div><div class="tool-groups">';
  if(textTargets.includes(target)){
-  html+='<input type="text" data-prop="text" aria-label="Text" value="'+escapeAttr(target==='headline'?$('headline').value:target==='description'?$('description').value:$('tag').value)+'">';
-  html+='<input type="color" data-prop="color" aria-label="Text colour" value="'+(target==='headline'?value('headlineColor')||'#ffffff':target==='description'?value('descriptionColor')||'#e4edf5':value('tagColor')||'#ffffff')+'">';
-  html+='<input type="range" data-prop="size" min="12" max="'+(target==='headline'?120:target==='tag'?30:36)+'" value="'+(target==='headline'?value('headlineSize')||76:target==='tag'?value('tagSize')||20:value('descriptionSize')||19)+'">';
-  if(target==='tag')html+='<input type="color" data-prop="tagBackground" aria-label="Label background" value="'+value('tagBackground')+'"><input type="color" data-prop="tagBorder" aria-label="Label border" value="'+value('tagBorder')+'">';
- }else if(target==='logo'){html+='<button data-action="toggleLogo">'+(value('showLogo')?'Hide logo':'Show logo')+'</button><span class="tool-label">Drag to reposition</span>'}
- else if(target==='fade'){html+='<button data-action="toggleFade">'+(value('showFade')?'Hide fade':'Show fade')+'</button><input type="range" data-prop="fade" min="0" max="100" value="'+value('fade')+'"><span class="tool-label">Strength</span>'}
- else if(e){html+='<label class="tool-label">Stroke <input type="color" data-prop="elementColor" aria-label="Stroke colour" value="'+e.color+'"></label><label class="tool-label">Stroke size <input type="range" data-prop="elementWidth" min="1" max="30" value="'+e.width+'"></label>';if(e.type==='rect'||e.type==='circle')html+='<label class="tool-label"><input type="checkbox" data-prop="fillEnabled" '+(e.fillEnabled?'checked':'')+'> Fill</label><label class="tool-label">Fill colour <input type="color" data-prop="fillColor" aria-label="Fill colour" value="'+(e.fillColor||e.color)+'"></label>';if(e.type==='text')html+='<label class="tool-label">Text <input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'"></label><label class="tool-label">Text size <input type="range" data-prop="elementSize" min="14" max="180" value="'+e.size+'"></label>';html+='<button data-action="delete" title="Delete this element">Delete</button>'}
+  const content=target==='headline'?$('headline').value:target==='description'?$('description').value:$('tag').value;
+  const size=target==='headline'?value('headlineSize')||76:target==='tag'?value('tagSize')||20:value('descriptionSize')||19;
+  const max=target==='headline'?120:target==='tag'?30:36;
+  html+=group('Content','<label class="tool-control tool-content"><span>Text</span><input type="text" data-prop="text" aria-label="Text" value="'+escapeAttr(content)+'"></label>');
+  let appearance=color('color','Text colour',target==='headline'?value('headlineColor')||'#ffffff':target==='description'?value('descriptionColor')||'#e4edf5':value('tagColor')||'#ffffff')+range('size','Text size',12,max,size);
+  if(target==='tag')appearance+=color('tagBackground','Fill',value('tagBackground'))+color('tagBorder','Border',value('tagBorder'));
+  html+=group('Appearance',appearance);
+ }else if(target==='logo'){
+  html+=group('Visibility','<button data-action="toggleLogo">'+(value('showLogo')?'Hide logo':'Show logo')+'</button><span class="tool-note">Drag on canvas to reposition</span>');
+ }else if(target==='fade'){
+  html+=group('Fade','<button data-action="toggleFade">'+(value('showFade')?'Visible':'Hidden')+'</button>'+range('fade','Strength',0,100,value('fade')));
+ }else if(e){
+  html+=group('Stroke',color('elementColor','Colour',e.color)+range('elementWidth','Thickness',1,30,e.width));
+  if(e.type==='rect'||e.type==='circle'){
+   html+=group('Fill','<label class="tool-check"><input type="checkbox" data-prop="fillEnabled" '+(e.fillEnabled?'checked':'')+'><span>Enabled</span></label>'+color('fillColor','Colour',e.fillColor||e.color));
+  }
+  if(e.type==='text')html+=group('Text','<label class="tool-control tool-content"><span>Content</span><input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'"></label>'+range('elementSize','Size',14,180,e.size));
+  html+='<div class="tool-actions"><button class="tool-delete" data-action="delete" title="Delete this element">Delete</button></div>';
+ }
+ html+='</div>';
  bar.innerHTML=html;
 }
 function escapeAttr(v){return String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
