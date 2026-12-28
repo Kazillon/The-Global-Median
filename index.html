@@ -230,6 +230,7 @@ function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,
 ids.forEach(id=>$(id).addEventListener('input',()=>{const out=$(id+'Value');if(out){const unit=id==='headlineSize'?'px':'%';out.textContent=value(id)+unit}draw()}));
 $('addText').addEventListener('click',()=>addElement('text'));$('addArrow').addEventListener('click',()=>addElement('arrow'));$('addLine').addEventListener('click',()=>addElement('line'));$('addRect').addEventListener('click',()=>addElement('rect'));$('addCircle').addEventListener('click',()=>addElement('circle'));
 $('deleteElement').addEventListener('click',()=>{if(selected>=0){elements.splice(selected,1);selected=-1;syncElementControls();draw()}else if(activeTarget){if(activeTarget==='headline')$('headline').value='';if(activeTarget==='description')$('description').value='';if(activeTarget==='tag')$('tag').value='';if(activeTarget==='logo')$('showLogo').checked=false;if(activeTarget==='fade')$('showFade').checked=false;activeTarget=null;syncElementControls();draw()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Backspace'&&e.key!=='Delete')return;const el=e.target;if(el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))return;if(selected<0)return;e.preventDefault();elements.splice(selected,1);selected=-1;dragging=null;syncElementControls();draw()});
 canvas.addEventListener('pointerdown',e=>{
  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*900/r.height;
  let handle=null,hit=-1,mode='move';
