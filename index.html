@@ -26,6 +26,11 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 .context-toolbar button{border:0;border-radius:8px;background:#ffffff12;color:#dcecff;padding:7px 9px;font-size:10px}
 .context-toolbar button:hover{background:#5aafff30}
 
+.topbar{position:relative;z-index:20}
+.export-settings{position:absolute;top:calc(100% + 10px);right:0;z-index:50;width:min(390px,calc(100vw - 28px));margin:0;padding:16px;border:1px solid rgba(130,190,235,.25);border-radius:15px;background:rgba(5,18,31,.97);backdrop-filter:blur(22px);box-shadow:0 22px 65px #0009;display:none;gap:13px}
+.export-settings.open{display:grid;animation:exportDrop .18s ease-out}
+@keyframes exportDrop{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:720px){.export-settings{right:0;width:min(360px,calc(100vw - 24px))}}
 .export-settings{margin-top:14px;padding:14px;border:1px solid rgba(130,190,235,.2);border-radius:14px;background:linear-gradient(145deg,rgba(8,25,42,.9),rgba(6,18,31,.86));display:grid;gap:12px}
 .export-heading,.export-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .export-heading strong{font:800 11px Manrope;letter-spacing:.08em}.export-heading span{font-size:9px;letter-spacing:.12em;color:#79bce9}
@@ -183,7 +188,17 @@ body:after{
 <div class="shell">
 <header class="topbar">
  <div class="brand"><img src="./TMGLOGO%20(1).png" alt="TGM globe"><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">NEWSROOM STUDIO</div></div></div>
- <div class="top-actions"><span class="status">16:9 EDITOR · PNG OUTPUT</span><button class="btn" id="savePresetBtn">Save as preset</button><button class="btn" id="loadPresetBtn">Load preset</button><button class="btn" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn">Export 4K ↗</button></div>
+ <div class="top-actions"><span class="status">16:9 EDITOR · PNG OUTPUT</span><button class="btn" id="savePresetBtn">Save as preset</button><button class="btn" id="loadPresetBtn">Load preset</button><button class="btn" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn" aria-expanded="false" aria-controls="exportSettings">Export options</button></div>
+ <div class="export-settings" id="exportSettings">
+ <div class="export-heading"><strong>Export settings</strong><span>HIGH-RESOLUTION OUTPUT</span></div>
+ <div class="export-grid">
+  <label>File format<select id="exportFormat"><option value="image/png">PNG · Lossless</option><option value="image/jpeg">JPEG · Compressed</option><option value="image/webp">WebP · Efficient</option></select></label>
+  <label>Resolution<select id="exportResolution"><option value="3840">4K · 3840 × 2160</option><option value="2560">1440p · 2560 × 1440</option><option value="1920">1080p · 1920 × 1080</option></select></label>
+  <label class="quality-setting" id="qualitySetting">Quality <span id="qualityValue">92%</span><input id="exportQuality" type="range" min="60" max="100" value="92"></label>
+  <div class="export-estimate"><span>Estimated download size</span><strong id="exportEstimate">Calculating…</strong></div>
+ </div>
+ <div class="export-actions"><span>Preview stays lightweight. Export renders at selected resolution.</span><button class="btn primary" id="downloadExport">Download graphic ↗</button></div>
+</div>
 </header>
 <main class="layout">
 <section class="panel">
@@ -203,16 +218,7 @@ body:after{
 <section class="panel stage">
  <div class="stage-top"><span class="stage-label">LIVE PREVIEW</span><span class="ratio">1600 × 900 · 16:9</span></div>
  <div class="canvas-wrap"><canvas id="preview" width="1600" height="900"></canvas><div class="context-toolbar" id="contextToolbar" hidden></div></div>
- <div class="stage-foot"><span><i class="live-dot"></i>Preview updates as you edit</span><span>PNG · High resolution</span></div><div class="export-settings" id="exportSettings">
- <div class="export-heading"><strong>Export settings</strong><span>HIGH-RESOLUTION OUTPUT</span></div>
- <div class="export-grid">
-  <label>File format<select id="exportFormat"><option value="image/png">PNG · Lossless</option><option value="image/jpeg">JPEG · Compressed</option><option value="image/webp">WebP · Efficient</option></select></label>
-  <label>Resolution<select id="exportResolution"><option value="3840">4K · 3840 × 2160</option><option value="2560">1440p · 2560 × 1440</option><option value="1920">1080p · 1920 × 1080</option></select></label>
-  <label class="quality-setting" id="qualitySetting">Quality <span id="qualityValue">92%</span><input id="exportQuality" type="range" min="60" max="100" value="92"></label>
-  <div class="export-estimate"><span>Estimated download size</span><strong id="exportEstimate">Calculating…</strong></div>
- </div>
- <div class="export-actions"><span>Preview stays lightweight. Export renders at selected resolution.</span><button class="btn primary" id="downloadExport">Download graphic ↗</button></div>
-</div>
+ <div class="stage-foot"><span><i class="live-dot"></i>Preview updates as you edit</span><span>PNG · High resolution</span></div>
 </section>
 <section class="panel right-panel">
  <div class="panel-head"><span class="panel-title">Add elements</span><span class="eyebrow">02 / OBJECTS</span></div>
@@ -439,7 +445,7 @@ logo.onload=draw;
 const formatSelect=$('exportFormat'),resolutionSelect=$('exportResolution'),qualityInput=$('exportQuality');
 function formatBytes(bytes){if(!Number.isFinite(bytes)||bytes<=0)return 'Unavailable';if(bytes<1024)return bytes+' B';if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';return (bytes/1048576).toFixed(2)+' MB'}
 function exportMime(){return formatSelect.value}
-function updateExportControls(){const jpeg=formatSelect.value!=='image/png';$('qualitySetting').style.opacity=jpeg?'1':'.42';qualityInput.disabled=!jpeg;$('qualityValue').textContent=qualityInput.value+'%';$('exportBtn').textContent='Export '+(Number(resolutionSelect.value)===3840?'4K':Number(resolutionSelect.value)===2560?'1440p':'1080p')+' '+(formatSelect.value==='image/png'?'PNG':formatSelect.value==='image/jpeg'?'JPEG':'WebP')+' ↗';$('exportEstimate').textContent='Estimate appears after render';}
+function updateExportControls(){const jpeg=formatSelect.value!=='image/png';$('qualitySetting').style.opacity=jpeg?'1':'.42';qualityInput.disabled=!jpeg;$('qualityValue').textContent=qualityInput.value+'%';$('exportEstimate').textContent='Estimate updates when exported';}
 formatSelect.addEventListener('change',updateExportControls);resolutionSelect.addEventListener('change',updateExportControls);qualityInput.addEventListener('input',updateExportControls);
 function renderExport(download){const width=Number(resolutionSelect.value),height=Math.round(width*9/16),mime=exportMime(),quality=Number(qualityInput.value)/100;const oldWidth=canvas.width,oldHeight=canvas.height;
  canvas.width=width;canvas.height=height;ctx.setTransform(width/1600,0,0,height/900,0,0);draw();ctx.setTransform(1,0,0,1,0,0);
@@ -448,8 +454,15 @@ function renderExport(download){const width=Number(resolutionSelect.value),heigh
   if(download){const url=URL.createObjectURL(blob),a=document.createElement('a'),ext=mime==='image/jpeg'?'jpg':mime==='image/webp'?'webp':'png';a.href=url;a.download='TGM-News-Graphic-'+width+'x'+height+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
  },mime,mime==='image/png'?undefined:quality);
 }
-$('exportBtn').addEventListener('click',()=>renderExport(false));
-$('downloadExport').addEventListener('click',()=>renderExport(true));
+const exportPanel=$('exportSettings'),exportTrigger=$('exportBtn');
+function setExportOpen(open){exportPanel.classList.toggle('open',open);exportTrigger.setAttribute('aria-expanded',String(open));}
+exportTrigger.addEventListener('click',()=>{const open=!exportPanel.classList.contains('open');setExportOpen(open);if(open)renderExport(false)});
+$('downloadExport').addEventListener('click',()=>{renderExport(true);setExportOpen(false)});
+document.addEventListener('pointerdown',e=>{if(!exportPanel.contains(e.target)&&!exportTrigger.contains(e.target))setExportOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setExportOpen(false)});
+formatSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
+resolutionSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
+qualityInput.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
 updateExportControls();
 function presetBackgroundData(){
  if(!background)return Promise.resolve(null);
