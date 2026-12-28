@@ -31,7 +31,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 .export-settings.open{display:grid;animation:exportDrop .18s ease-out}
 @keyframes exportDrop{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:720px){.export-settings{right:0;width:min(360px,calc(100vw - 24px))}}
-.export-settings{margin-top:14px;padding:14px;border:1px solid rgba(130,190,235,.2);border-radius:14px;background:linear-gradient(145deg,rgba(8,25,42,.9),rgba(6,18,31,.86));display:grid;gap:12px}
+.export-settings{margin-top:0;padding:14px;border:1px solid rgba(130,190,235,.2);border-radius:14px;background:linear-gradient(145deg,rgba(8,25,42,.9),rgba(6,18,31,.86));gap:12px}
 .export-heading,.export-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .export-heading strong{font:800 11px Manrope;letter-spacing:.08em}.export-heading span{font-size:9px;letter-spacing:.12em;color:#79bce9}
 .export-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -445,7 +445,7 @@ logo.onload=draw;
 const formatSelect=$('exportFormat'),resolutionSelect=$('exportResolution'),qualityInput=$('exportQuality');
 function formatBytes(bytes){if(!Number.isFinite(bytes)||bytes<=0)return 'Unavailable';if(bytes<1024)return bytes+' B';if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';return (bytes/1048576).toFixed(2)+' MB'}
 function exportMime(){return formatSelect.value}
-function updateExportControls(){const jpeg=formatSelect.value!=='image/png';$('qualitySetting').style.opacity=jpeg?'1':'.42';qualityInput.disabled=!jpeg;$('qualityValue').textContent=qualityInput.value+'%';$('exportEstimate').textContent='Estimate updates when exported';}
+function updateExportControls(){const jpeg=formatSelect.value!=='image/png';$('qualitySetting').style.opacity=jpeg?'1':'.42';qualityInput.disabled=!jpeg;$('qualityValue').textContent=qualityInput.value+'%';}
 formatSelect.addEventListener('change',updateExportControls);resolutionSelect.addEventListener('change',updateExportControls);qualityInput.addEventListener('input',updateExportControls);
 function renderExport(download){const width=Number(resolutionSelect.value),height=Math.round(width*9/16),mime=exportMime(),quality=Number(qualityInput.value)/100;const oldWidth=canvas.width,oldHeight=canvas.height;
  canvas.width=width;canvas.height=height;ctx.setTransform(width/1600,0,0,height/900,0,0);draw();ctx.setTransform(1,0,0,1,0,0);
@@ -462,7 +462,7 @@ document.addEventListener('pointerdown',e=>{if(!exportPanel.contains(e.target)&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setExportOpen(false)});
 formatSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
 resolutionSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
-qualityInput.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
+qualityInput.addEventListener('input',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
 updateExportControls();
 function presetBackgroundData(){
  if(!background)return Promise.resolve(null);
