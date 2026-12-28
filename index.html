@@ -66,7 +66,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
   <div class="divider"></div>
   <div class="group"><div class="group-title">Canvas actions</div>
    <button class="small-btn" id="centerImage">↗ &nbsp; Re-centre background</button>
-   <button class="small-btn" id="clearText">× &nbsp; Clear story text</button>
+   <button class="small-btn" id="clearText">× &nbsp; Clear added text</button>
    <button class="small-btn" id="deleteElement">Delete selected element</button>
    <div class="hint" id="elementStatus">Select an element to edit</div>
   </div>
@@ -272,7 +272,7 @@ logo.onload=draw;
 $('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)},'image/png')});
 $('resetBtn').addEventListener('click',()=>{background=null;offsetX=0;offsetY=0;elements=[];selected=-1;syncElementControls();ids.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=id==='showLogo'||id==='showFade';else if(el.type==='color')el.value=({headlineColor:'#ffffff',descriptionColor:'#e4edf5',tagColor:'#ffffff',tagBackground:'#071a2b',tagBorder:'#bedef8',elementColor:'#ffffff'})[id]||'#ffffff';else if(el.tagName==='TEXTAREA'||el.type==='text')el.value='';else el.value=({saturation:100,brightness:100,contrast:100,zoom:100,headlineSize:76,fade:100,tagSize:20,descriptionSize:19,elementSize:42,elementWidth:6})[id]??el.value});$('headline').value='A clearer view of the stories shaping our world.';$('description').value='Independent coverage. A global perspective.';$('tag').value='BREAKING NEWS';$('imageName').textContent='No background selected';$('backgroundInput').value='';draw()});
 $('centerImage').addEventListener('click',()=>{offsetX=0;offsetY=0;$('zoom').value=100;$('zoomValue').textContent='100%';draw()});
-$('clearText').addEventListener('click',()=>{$('headline').value='';$('description').value='';$('tag').value='';draw()});
+$('clearText').addEventListener('click',()=>{elements=elements.filter(e=>e.type!=='text');selected=-1;activeTarget=null;dragging=null;syncElementControls();draw()});
 draw();syncElementControls();
 })();
 </script>
