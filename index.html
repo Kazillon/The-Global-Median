@@ -99,7 +99,7 @@ const logo=new Image();logo.src='./TMGLOGO%20(1).png';
 let background=null,offsetX=0,offsetY=0;
 const ids=['headline','description','tag','saturation','brightness','contrast','zoom','fade','showLogo','showFade','headlineSize','headlineColor','descriptionColor','tagColor','tagBackground','tagBorder','tagSize','descriptionSize'];
 let elements=[],selected=-1,dragging=null,activeTarget=null;
-function addElement(type){activeTarget=null;const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',size:42,width:6,font:'Manrope',rotation:0,w:type==='text'?420:320,h:type==='text'?110:type==='arrow'?70:type==='line'?8:type==='circle'?180:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
+function addElement(type){activeTarget=null;const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',fillColor:'#ffffff',fillEnabled:false,size:42,width:6,font:'Manrope',rotation:0,w:type==='text'?420:320,h:type==='text'?110:type==='arrow'?70:type==='line'?8:type==='circle'?180:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
 function syncElementControls(){const e=elements[selected];$('elementStatus').textContent=activeTarget?'Selected: '+activeTarget:e?'Selected: '+e.type:'Select an element to edit';renderToolbar()}
 function value(id){return $(id).type==='checkbox'?$(id).checked:$(id).value}
 function wrap(text,maxWidth,font){ctx.font=font;const words=(text||'').trim().split(/\s+/).filter(Boolean);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
@@ -135,8 +135,8 @@ function drawElements(){
   ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rotation||0);ctx.translate(-e.x,-e.y);
   ctx.strokeStyle=e.color;ctx.fillStyle=e.color;ctx.lineWidth=e.width;ctx.lineCap='round';ctx.lineJoin='round';
   if(e.type==='text'){ctx.font='800 '+e.size+'px "'+(e.font||'Manrope')+'",Arial';ctx.textAlign='center';ctx.textBaseline='middle';const lines=wrap(e.text||'Text',Math.max(24,e.w),'800 '+e.size+'px "'+(e.font||'Manrope')+'",Arial');const lh=e.size*1.15,start=e.y-(lines.length-1)*lh/2;lines.forEach((line,n)=>ctx.fillText(line,e.x,start+n*lh))}
-  else if(e.type==='rect'){ctx.strokeRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h)}
-  else if(e.type==='circle'){ctx.beginPath();ctx.ellipse(e.x,e.y,Math.abs(e.w)/2,Math.abs(e.h)/2,0,0,Math.PI*2);ctx.stroke()}
+  else if(e.type==='rect'){if(e.fillEnabled){ctx.fillStyle=e.fillColor||e.color;ctx.fillRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h)}ctx.strokeRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h)}
+  else if(e.type==='circle'){ctx.beginPath();ctx.ellipse(e.x,e.y,Math.abs(e.w)/2,Math.abs(e.h)/2,0,0,Math.PI*2);if(e.fillEnabled){ctx.fillStyle=e.fillColor||e.color;ctx.fill()}ctx.stroke()}
   else if(e.type==='line'||e.type==='arrow'){
    const flipX=e._flipX?-1:1,flipY=e._flipY?-1:1,sx=e.x-e.w/2*flipX,sy=e.y-e.h/2*flipY,ex=e.x+e.w/2*flipX,ey=e.y+e.h/2*flipY;
    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
@@ -186,8 +186,7 @@ function renderToolbar(){
   if(target==='tag')html+='<input type="color" data-prop="tagBackground" aria-label="Label background" value="'+value('tagBackground')+'"><input type="color" data-prop="tagBorder" aria-label="Label border" value="'+value('tagBorder')+'">';
  }else if(target==='logo'){html+='<button data-action="toggleLogo">'+(value('showLogo')?'Hide logo':'Show logo')+'</button><span class="tool-label">Drag to reposition</span>'}
  else if(target==='fade'){html+='<button data-action="toggleFade">'+(value('showFade')?'Hide fade':'Show fade')+'</button><input type="range" data-prop="fade" min="0" max="100" value="'+value('fade')+'"><span class="tool-label">Strength</span>'}
- else if(e){html+='<input type="color" data-prop="elementColor" value="'+e.color+'"><input type="range" data-prop="elementSize" min="14" max="180" value="'+e.size+'"><input type="range" data-prop="elementWidth" min="1" max="24" value="'+e.width+'">';if(e.type==='text')html+='<input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'">'}
- html+='<button data-action="close">Done</button>';bar.innerHTML=html;
+ else if(e){html+='<input type="color" data-prop="elementColor" aria-label="Outline colour" value="'+e.color+'"><input type="range" data-prop="elementSize" min="14" max="180" value="'+e.size+'"><input type="range" data-prop="elementWidth" min="1" max="24" value="'+e.width+'">';if(e.type==='rect'||e.type==='circle')html+='<label class="tool-label"><input type="checkbox" data-prop="fillEnabled" '+(e.fillEnabled?'checked':'')+'> Fill</label><input type="color" data-prop="fillColor" aria-label="Fill colour" value="'+(e.fillColor||e.color)+'">';if(e.type==='text')html+='<input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'">';html+='<button data-action="delete" title="Delete this element">Delete</button>'}
 }
 function escapeAttr(v){return String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 $('contextToolbar').addEventListener('input',ev=>{
@@ -198,6 +197,8 @@ $('contextToolbar').addEventListener('input',ev=>{
  else if(p==='fade')$('fade').value=ev.target.value;
  else if(p==='tagBackground'||p==='tagBorder')$(p).value=ev.target.value;
  else if(e&&p==='elementColor')e.color=ev.target.value;
+ else if(e&&p==='fillColor')e.fillColor=ev.target.value;
+ else if(e&&p==='fillEnabled')e.fillEnabled=ev.target.checked;
  else if(e&&p==='elementSize')e.size=Number(ev.target.value);
  else if(e&&p==='elementWidth')e.width=Number(ev.target.value);
  else if(e&&p==='elementText')e.text=ev.target.value;
@@ -206,6 +207,7 @@ $('contextToolbar').addEventListener('input',ev=>{
 $('contextToolbar').addEventListener('change',ev=>{if(ev.target.dataset.prop==='font'&&activeTarget==='headline'){/* headline uses the newsroom display font */}draw()});
 $('contextToolbar').addEventListener('click',ev=>{
  const a=ev.target.dataset.action;if(a==='close'){activeTarget=null;selected=-1;syncElementControls();draw()}
+ if(a==='delete'&&selected>=0){elements.splice(selected,1);selected=-1;activeTarget=null;dragging=null;syncElementControls();draw()}
  if(a==='toggleLogo'){$('showLogo').checked=!$('showLogo').checked;renderToolbar();draw()}
  if(a==='toggleFade'){$('showFade').checked=!$('showFade').checked;renderToolbar();draw()}
 });
