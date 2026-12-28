@@ -262,6 +262,7 @@ canvas.addEventListener('pointerdown',e=>{
  if(hit<0){for(let i=elements.length-1;i>=0;i--){const p=localPoint(x,y,elements[i]);if(pointInBounds(p.x,p.y,elementBounds(elements[i]),10)){hit=i;mode='move';break}}}
  selected=hit;dragging=null;
  if(hit>=0){const o=elements[hit],b=elementBounds(o),fx=o._flipX?-1:1,fy=o._flipY?-1:1;dragging={mode,handle,x,y,ox:o.x,oy:o.y,box:b,originalSize:o.size,rotation:o.rotation||0,startAngle:Math.atan2(y-o.y,x-o.x),startLocal:localPoint(x,y,o),lineStart:{x:o.x-o.w/2*fx,y:o.y-o.h/2*fy},lineEnd:{x:o.x+o.w/2*fx,y:o.y+o.h/2*fy}};canvas.setPointerCapture(e.pointerId)}
+ else if(background){dragging={mode:'background',x,y,ox:offsetX,oy:offsetY};canvas.setPointerCapture(e.pointerId)}
  syncElementControls();draw()
 });
 canvas.addEventListener('pointermove',e=>{
@@ -278,11 +279,20 @@ canvas.addEventListener('pointermove',e=>{
    if(!cursor){const h=hitHandle(p.x,p.y,b);if(h)cursor=({n:'ns',s:'ns',e:'ew',w:'ew',nw:'nwse',se:'nwse',ne:'nesw',sw:'nesw'})[h]||''}
   }
   if(!cursor){for(let i=elements.length-1;i>=0;i--){const p=localPoint(x,y,elements[i]);if(pointInBounds(p.x,p.y,elementBounds(elements[i]),10)){cursor='move';break}}}
+  if(!cursor&&background)cursor='move';
   canvas.className=cursor?'cursor-'+cursor:'';
   return;
  }
  canvas.className='cursor-drag';
- const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*900/r.height,o=elements[selected];if(!o)return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*900/r.height;
+ if(dragging.mode==='background'){
+  const scale=Math.max(1600/background.width,900/background.height)*Number(value('zoom'))/100;
+  const maxX=Math.max(0,(background.width*scale-1600)/2),maxY=Math.max(0,(background.height*scale-900)/2);
+  offsetX=Math.max(-maxX,Math.min(maxX,dragging.ox+x-dragging.x));
+  offsetY=Math.max(-maxY,Math.min(maxY,dragging.oy+y-dragging.y));
+  draw();return;
+ }
+ const o=elements[selected];if(!o)return;
  if(dragging.mode==='move'){o.x=dragging.ox+x-dragging.x;o.y=dragging.oy+y-dragging.y}
  else if(dragging.mode==='rotate'){o.rotation=dragging.rotation+Math.atan2(y-o.y,x-o.x)-dragging.startAngle}
  else if(dragging.mode==='endpoint1'||dragging.mode==='endpoint2'){
