@@ -89,7 +89,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 const $=id=>document.getElementById(id);
 const canvas=$('preview'),ctx=canvas.getContext('2d');
 const logo=new Image();logo.src='./TMGLOGO%20(1).png';
-let background=null,offsetX=0,offsetY=0;
+let background=null,offsetX=0,offsetY=0,transparentExport=false;
 const ids=['headline','description','tag','saturation','brightness','contrast','zoom','fade','showLogo','showFade','headlineSize','headlineColor','descriptionColor','tagColor','tagBackground','tagBorder','tagSize','descriptionSize'];
 let elements=[],selected=-1,dragging=null,activeTarget=null;
 function addElement(type){activeTarget=null;const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',fillColor:'#ffffff',fillEnabled:false,size:42,width:6,font:'Manrope',rotation:0,w:type==='text'?420:320,h:type==='text'?110:type==='arrow'?70:type==='line'?8:type==='circle'?180:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
@@ -303,10 +303,10 @@ canvas.addEventListener('pointermove',e=>{
  else{const p=localPoint(x,y,o),start=dragging.startLocal;resizeElement(o,dragging.handle,p.x-(x-dragging.x)*0,p.y-(y-dragging.y)*0,dragging.box)}
  syncElementControls();draw()
 });
-canvas.addEventListener('pointerup',()=>{dragging=null;canvas.className=''});canvas.addEventListener('pointercancel',()=>{dragging=null;canvas.className=''});canvas.addEventListener('pointerleave',()=>{if(!dragging)canvas.className=''});
+canvas.addEventListener('pointerup',()=>{dragging=null;canvas.className='';saveAutosave()});canvas.addEventListener('pointercancel',()=>{dragging=null;canvas.className=''});canvas.addEventListener('pointerleave',()=>{if(!dragging)canvas.className=''});
 $('backgroundInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{background=img;offsetX=0;offsetY=0;$('imageName').textContent=file.name;draw();URL.revokeObjectURL(url)};img.onerror=()=>{$('imageName').textContent='Could not load this image';URL.revokeObjectURL(url)};img.src=url});
 logo.onload=draw;
-$('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)},'image/png')});
+$('exportBtn').addEventListener('click',()=>{const format=prompt('Export format: PNG or JPG?','PNG');if(!format)return;const jpg=format.toLowerCase().startsWith('j'),transparent=!jpg&&!background&&confirm('Export this PNG with a transparent background?');transparentExport=transparent;draw();canvas.toBlob(blob=>{if(blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=jpg?'TGM-News-Graphic.jpg':'TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)}transparentExport=false;draw()},jpg?'image/jpeg':'image/png',.92)});
 function presetBackgroundData(){
  if(!background)return Promise.resolve(null);
  const c=document.createElement('canvas');const scale=Math.min(1600/background.width,900/background.height,1);c.width=Math.max(1,Math.round(background.width*scale));c.height=Math.max(1,Math.round(background.height*scale));c.getContext('2d').drawImage(background,0,0,c.width,c.height);return Promise.resolve(c.toDataURL('image/jpeg',.86));
