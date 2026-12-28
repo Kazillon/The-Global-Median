@@ -56,7 +56,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
   </div>
   <div class="divider"></div>
   <div class="group"><div class="group-title">Footer & atmosphere</div>
-   <div class="field"><div class="range-line"><label for="fade">Bottom fade strength</label><span id="fadeValue">88%</span></div><input id="fade" type="range" min="40" max="100" value="88"></div>
+   <div class="field"><div class="range-line"><label for="fade">Bottom fade strength</label><span id="fadeValue">100%</span></div><input id="fade" type="range" min="55" max="100" value="100"></div>
    <div class="field"><label>Description colour</label><div class="color-row"><input id="descriptionColor" type="color" value="#e4edf5"><span>Footer text</span></div></div>
    <label class="toggle"><span>Show TGM globe logo</span><input id="showLogo" type="checkbox" checked></label>
    <label class="toggle"><span>Show bottom fade</span><input id="showFade" type="checkbox" checked></label>
@@ -89,7 +89,7 @@ function draw(){
   ctx.strokeStyle='rgba(168,208,241,.09)';ctx.lineWidth=1;for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
   ctx.fillStyle='rgba(205,228,248,.6)';ctx.font='700 17px Manrope';ctx.textAlign='center';ctx.fillText('UPLOAD A BACKGROUND IMAGE TO BEGIN',W/2,260);ctx.textAlign='left';
  }
- if(value('showFade')){const fade=ctx.createLinearGradient(0,H*.48,0,H);fade.addColorStop(0,'rgba(2,7,13,0)');fade.addColorStop(.45,'rgba(2,7,13,'+(Number(value('fade'))/100*.55)+')');fade.addColorStop(1,'rgba(2,7,13,'+(Number(value('fade'))/100)+')');ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)}
+ if(value('showFade')){const strength=Number(value('fade'))/100;const fade=ctx.createLinearGradient(0,H*.30,0,H);fade.addColorStop(0,'rgba(2,7,13,0)');fade.addColorStop(.38,'rgba(2,7,13,'+(strength*.62)+')');fade.addColorStop(.72,'rgba(2,7,13,'+(strength*.88)+')');fade.addColorStop(1,'rgba(2,7,13,'+Math.min(1,strength*1.18)+')');ctx.fillStyle=fade;ctx.fillRect(0,0,W,H)}
  const headline=$('headline').value.trim();const size=Number(value('headlineSize'));ctx.fillStyle=value('headlineColor');ctx.font='800 '+size+'px Manrope,Arial';ctx.textBaseline='alphabetic';
  const lines=wrap(headline,1120,'800 '+size+'px Manrope,Arial').slice(0,3);const lineH=size*1.12;const startY=H-245-(lines.length-1)*lineH;
  lines.forEach((line,i)=>ctx.fillText(line,78,startY+i*lineH));
