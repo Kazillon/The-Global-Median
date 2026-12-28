@@ -313,7 +313,7 @@ canvas.addEventListener('pointermove',e=>{
  syncElementControls();draw()
 });
 canvas.addEventListener('pointerup',()=>{dragging=null;snapGuides=[];canvas.className='';draw();saveAutosave()});canvas.addEventListener('pointercancel',()=>{dragging=null;canvas.className=''});canvas.addEventListener('pointerleave',()=>{if(!dragging)canvas.className=''});
-$('backgroundInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{background=img;offsetX=0;offsetY=0;$('imageName').textContent=file.name;draw();URL.revokeObjectURL(url)};img.onerror=()=>{$('imageName').textContent='Could not load this image';URL.revokeObjectURL(url)};img.src=url});
+$('backgroundInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{background=img;offsetX=0;offsetY=0;$('imageName').textContent=file.name;draw();saveAutosave();URL.revokeObjectURL(url)};img.onerror=()=>{$('imageName').textContent='Could not load this image';URL.revokeObjectURL(url)};img.src=url});
 logo.onload=draw;
 $('exportBtn').addEventListener('click',()=>{const format=prompt('Export format: PNG or JPG?','PNG');if(!format)return;const jpg=format.toLowerCase().startsWith('j'),transparent=!jpg&&!background&&confirm('Export this PNG with a transparent background?');transparentExport=transparent;draw();canvas.toBlob(blob=>{if(blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=jpg?'TGM-News-Graphic.jpg':'TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)}transparentExport=false;draw()},jpg?'image/jpeg':'image/png',.92)});
 function presetBackgroundData(){
@@ -361,7 +361,7 @@ $('lockElement').addEventListener('change',e=>{if(selected<0)return;pushHistory(
 $('safeGuides').addEventListener('change',()=>{canvas.parentElement.classList.toggle('show-safe-guides',$('safeGuides').checked)});
 $('contextToolbar').addEventListener('pointerdown',()=>pushHistory(),{capture:true});
 document.querySelectorAll('.panel input,.panel textarea').forEach(el=>el.addEventListener('pointerdown',()=>pushHistory(),{capture:true}));
-document.addEventListener('input',e=>{if(e.target.closest('.panel')||e.target.closest('.context-toolbar'))saveAutosave()});
+document.addEventListener('input',e=>{if(e.target.closest('.panel')||e.target.closest('.context-toolbar'))saveAutosave()});document.addEventListener('click',e=>{if(e.target.closest('button')&&!['undoBtn','redoBtn'].includes(e.target.closest('button').id))saveAutosave()});
 canvas.addEventListener('pointerdown',()=>pushHistory(),{capture:true});
 const originalDraw=draw;
 draw();syncElementControls();undoStack=[{key:stateKey(captureState()),state:captureState()}];updateHistoryButtons();applyCanvasZoom();try{const saved=JSON.parse(localStorage.getItem("tgm-autosave")||"null");if(saved&&saved.settings)restoreState(saved)}catch(err){}
