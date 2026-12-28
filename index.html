@@ -99,11 +99,11 @@ function wrap(text,maxWidth,font){ctx.font=font;const words=String(text||'').spl
 function draw(){
  const W=1600,H=900;ctx.clearRect(0,0,W,H);
  if(state.bg){const im=state.bg,scale=Math.max(W/im.width,H/im.height)*state.zoom/100,iw=im.width*scale,ih=im.height*scale;const x=(W-iw)*state.posX/100,y=(H-ih)*state.posY/100;ctx.save();ctx.filter=`saturate(${state.saturation}%) brightness(${state.brightness}%) contrast(${state.contrast}%) blur(${state.blur}px)`;ctx.drawImage(im,x,y,iw,ih);ctx.restore()}else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#41474d');g.addColorStop(.48,'#252a30');g.addColorStop(1,'#111416');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffffff12';for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(180+i*145,160+(i%3)*175,100+(i%4)*22,0,Math.PI*2);ctx.fill()}}
+ // Added design elements sit above the photo but beneath the permanent fade and branding.
+ state.objects.forEach(o=>drawObject(o));
  // Subtle top vignette and permanent bottom fade
  const vignette=ctx.createLinearGradient(0,0,0,H);vignette.addColorStop(0,'#00000030');vignette.addColorStop(.45,'#00000000');vignette.addColorStop(1,'#00000000');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
  const fade=ctx.createLinearGradient(0,420,0,H);fade.addColorStop(0,'#08090a00');fade.addColorStop(.28,'#08090a75');fade.addColorStop(1,'#08090af5');ctx.fillStyle=fade;ctx.fillRect(0,390,W,510);
- // Added design elements are intentionally under the fixed title, label and brand
- state.objects.forEach(o=>drawObject(o));
  if(state.showLabel&&state.label.trim()){ctx.save();ctx.font='700 23px Arial';const w=ctx.measureText(state.label.toUpperCase()).width+48;ctx.fillStyle=state.labelColor;roundRect(ctx,W-76-w,62,w,52,5);ctx.fill();ctx.fillStyle=state.labelTextColor;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(state.label.toUpperCase(),W-76-w/2,88);ctx.restore()}
  ctx.save();ctx.textAlign='left';ctx.textBaseline='top';const titleFont=`800 ${state.headlineSize}px Arial, sans-serif`;const lines=wrap(state.headline,1120,titleFont);ctx.font=titleFont;ctx.fillStyle=state.headlineColor;let y=H-318;lines.slice(0,3).forEach(line=>{ctx.fillText(line,78,y);y+=state.headlineSize*1.12});ctx.restore();
  // Logo is fixed to the lower left. Text mark is used until the official image is uploaded.
