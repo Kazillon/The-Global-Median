@@ -268,6 +268,19 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
  .workspace>.stage{order:-1}
 }
 </style>
+<style id="compact-dynamic-island">
+.dynamic-island{width:286px!important;height:74px!important;top:12px!important;padding:0 16px!important;border-radius:25px!important}
+.dynamic-island:hover,.dynamic-island:focus-within,.dynamic-island.is-open{width:min(480px,calc(100vw - 32px))!important;height:58px!important;border-radius:29px!important}
+.island-closed-title{font-size:12px!important;letter-spacing:.11em!important}
+.island-closed-subtitle{font-size:7px!important;letter-spacing:.22em!important}
+.island-closed-hint{font-size:6px!important;margin-top:3px!important}
+@media(min-width:761px){.workspace{padding-top:0!important}}
+@media(max-width:760px){
+ .dynamic-island{width:258px!important;height:68px!important;top:8px!important;max-width:calc(100vw - 24px)!important;border-radius:23px!important}
+ .dynamic-island:hover,.dynamic-island:focus-within,.dynamic-island.is-open{width:calc(100vw - 24px)!important;height:56px!important}
+ .workspace{padding-top:84px!important}
+}
+</style>
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><canvas id="particleField" aria-hidden="true"></canvas><canvas id="starfield" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
