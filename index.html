@@ -64,34 +64,11 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
  </div>
 </section>
 <section class="panel stage">
- <div class="stage-top"><span class="stage-label">LIVE PREVIEW</span><div class="stage-zoom"><button class="small-btn" id="backgroundMoveBtn" type="button">Move background</button><span class="ratio">1600 × 900 · 16:9</span><input id="canvasZoom" type="range" min="50" max="150" value="100" aria-label="Canvas zoom"><span class="ratio" id="canvasZoomValue">100%</span></div></div>
+ <div class="stage-top"><span class="stage-label">LIVE PREVIEW</span><div class="stage-zoom"><button class="small-btn" id="undoBtn" type="button" title="Undo · Ctrl+Z">↶</button><button class="small-btn" id="redoBtn" type="button" title="Redo · Ctrl+Y">↷</button><button class="small-btn" id="backgroundMoveBtn" type="button">Move background</button><span class="ratio">1600 × 900 · 16:9</span><input id="canvasZoom" type="range" min="50" max="150" value="100" aria-label="Canvas zoom"><span class="ratio" id="canvasZoomValue">100%</span></div></div>
  <div class="canvas-wrap"><canvas id="preview" width="1600" height="900"></canvas><div class="context-toolbar" id="contextToolbar" hidden></div></div>
  <div class="stage-foot"><span><i class="live-dot"></i>Preview updates as you edit</span><span>PNG · High resolution</span></div>
 </section>
-span><span class="eyebrow">02 / OBJECTS</span></div>
- <div class="right-body">
-  <div class="group"><div class="group-title">Insert an element</div>
-   <div class="hint">Select an item on the canvas to edit its text, appearance and position.</div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
-    <button class="small-btn" id="addText">＋ Text</button><button class="small-btn" id="addArrow">↗ Arrow</button>
-    <button class="small-btn" id="addLine">／ Line</button><button class="small-btn" id="addRect">□ Rectangle</button><button class="small-btn" id="addCircle">○ Ellipse</button>
-   </div>
-  </div>
-  <div class="divider"></div>
-  <div class="group"><div class="group-title">Canvas actions</div>
-   <button class="small-btn" id="centerImage">↗ &nbsp; Re-centre background</button>
-   <button class="small-btn" id="clearText">× &nbsp; Clear added text</button>
-   <button class="small-btn" id="deleteElement">Delete selected element</button>
-   <button class="small-btn" id="duplicateElement">Duplicate selected · Ctrl+D</button>
-   <div class="hint" id="elementStatus">Select an element to edit</div>
-  </div>
-  <div class="divider"></div>
-  <div class="group"><div class="group-title">Layers</div><div class="hint">Select, reorder, hide or lock objects.</div><div id="layersList" class="layers-list"><div class="hint">No added elements yet</div></div></div>
-  <div class="divider"></div>
-  <div class="group"><div class="group-title">Selected element</div><div class="position-grid"><label>X <input id="positionX" type="number" step="1" disabled></label><label>Y <input id="positionY" type="number" step="1" disabled></label></div><label class="toggle"><span>Lock position</span><input id="lockElement" type="checkbox" disabled></label><label class="toggle"><span>Safe-area guides</span><input id="safeGuides" type="checkbox"></label></div>
-  <div class="notice">Select the headline, description, label, globe or fade directly in the preview. A contextual toolbar will appear beside your selection.</div>
- </div>
-</section>
+
 </main>
 </div>
 <div hidden aria-hidden="true">
