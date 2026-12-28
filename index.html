@@ -144,7 +144,8 @@ function drawElements(){
    ctx.save();ctx.setLineDash([7,5]);ctx.strokeStyle='#79c7ff';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.setLineDash([]);
    Object.values(handles).forEach(([x,y])=>{ctx.fillStyle='#f4faff';ctx.strokeStyle='#319ce9';ctx.lineWidth=2;ctx.fillRect(x-hs/2,y-hs/2,hs,hs);ctx.strokeRect(x-hs/2,y-hs/2,hs,hs)});
    if(e.type==='line'){
-    [[b.x,b.y],[b.x+b.w,b.y+b.h]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fillStyle='#f4faff';ctx.fill();ctx.strokeStyle='#168fe0';ctx.lineWidth=3;ctx.stroke()})
+    const fx=e._flipX?-1:1,fy=e._flipY?-1:1;
+    [[e.x-e.w/2*fx,e.y-e.h/2*fy],[e.x+e.w/2*fx,e.y+e.h/2*fy]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fillStyle='#f4faff';ctx.fill();ctx.strokeStyle='#168fe0';ctx.lineWidth=3;ctx.stroke()})
    }
    const knobX=b.x+b.w/2,knobY=b.y-34;
    ctx.beginPath();ctx.moveTo(knobX,b.y);ctx.lineTo(knobX,knobY+7);ctx.strokeStyle='#79c7ff';ctx.lineWidth=2;ctx.stroke();
@@ -186,7 +187,7 @@ canvas.addEventListener('pointerdown',e=>{
   const knob=rotatePoint(b.x+b.w/2,b.y-34,o,o.rotation||0);
   if(Math.hypot(x-knob.x,y-knob.y)<15){hit=selected;mode='rotate'}
   else if(o.type==='line'){
-   const a=rotatePoint(b.x,b.y,o,o.rotation||0),z=rotatePoint(b.x+b.w,b.y+b.h,o,o.rotation||0);
+   const fx=o._flipX?-1:1,fy=o._flipY?-1:1,a=rotatePoint(o.x-o.w/2*fx,o.y-o.h/2*fy,o,o.rotation||0),z=rotatePoint(o.x+o.w/2*fx,o.y+o.h/2*fy,o,o.rotation||0);
    if(Math.hypot(x-a.x,y-a.y)<16){hit=selected;mode='endpoint1'}
    else if(Math.hypot(x-z.x,y-z.y)<16){hit=selected;mode='endpoint2'}
   }
@@ -203,11 +204,9 @@ canvas.addEventListener('pointermove',e=>{
  if(dragging.mode==='move'){o.x=dragging.ox+x-dragging.x;o.y=dragging.oy+y-dragging.y}
  else if(dragging.mode==='rotate'){o.rotation=dragging.rotation+Math.atan2(y-o.y,x-o.x)-dragging.startAngle}
  else if(dragging.mode==='endpoint1'||dragging.mode==='endpoint2'){
-  const p=localPoint(x,y,o),other=dragging.mode==='endpoint1'?{x:o.x+o.w/2,y:o.y+o.h/2}:{x:o.x-o.w/2,y:o.y-o.h/2};
+  const fx=o._flipX?-1:1,fy=o._flipY?-1:1,p=localPoint(x,y,o),other=dragging.mode==='endpoint1'?{x:o.x+o.w/2*fx,y:o.y+o.h/2*fy}:{x:o.x-o.w/2*fx,y:o.y-o.h/2*fy};
   o.x=(p.x+other.x)/2;o.y=(p.y+other.y)/2;o.w=Math.max(4,Math.abs(other.x-p.x));o.h=Math.max(4,Math.abs(other.y-p.y));
-  if((dragging.mode==='endpoint1'&&p.x>other.x)||(dragging.mode==='endpoint2'&&p.x<other.x)){o.w=Math.abs(other.x-p.x);o.x=(p.x+other.x)/2}
-  if((dragging.mode==='endpoint1'&&p.y>other.y)||(dragging.mode==='endpoint2'&&p.y<other.y)){o.h=Math.abs(other.y-p.y);o.y=(p.y+other.y)/2}
-  o._flipX=(dragging.mode==='endpoint1'?p.x>other.x:p.x<other.x);o._flipY=(dragging.mode==='endpoint1'?p.y>other.y:p.y<other.y);
+  o._flipX=dragging.mode==='endpoint1'?p.x>other.x:p.x<other.x;o._flipY=dragging.mode==='endpoint1'?p.y>other.y:p.y<other.y;
  }
  else{const p=localPoint(x,y,o),start=dragging.startLocal;resizeElement(o,dragging.handle,p.x-(x-dragging.x)*0,p.y-(y-dragging.y)*0,dragging.box)}
  syncElementControls();draw()
