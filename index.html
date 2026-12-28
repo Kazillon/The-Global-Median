@@ -55,6 +55,27 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
    <div class="field"><label>Headline colour</label><div class="color-row"><input id="headlineColor" type="color" value="#ffffff"><span>Text colour</span></div></div>
   </div>
   <div class="divider"></div>
+  <div class="group"><div class="group-title">Breaking news label</div>
+   <div class="field"><label>Label text colour</label><div class="color-row"><input id="tagColor" type="color" value="#ffffff"><span>Text</span></div></div>
+   <div class="field"><label>Label background</label><div class="color-row"><input id="tagBackground" type="color" value="#071a2b"><span>Fill</span></div></div>
+   <div class="field"><label>Label border</label><div class="color-row"><input id="tagBorder" type="color" value="#bedef8"><span>Outline</span></div></div>
+   <div class="field"><div class="range-line"><label for="tagSize">Label size</label><span id="tagSizeValue">20px</span></div><input id="tagSize" type="range" min="14" max="30" value="20"></div>
+  </div>
+  <div class="divider"></div>
+  <div class="group"><div class="group-title">Canvas elements</div>
+   <div class="hint">Add objects to the graphic, then drag them into position on the preview.</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+    <button class="small-btn" id="addText">＋ Text</button><button class="small-btn" id="addArrow">↗ Arrow</button>
+    <button class="small-btn" id="addLine">／ Line</button><button class="small-btn" id="addRect">□ Rectangle</button>
+   </div>
+   <div class="field"><label for="elementText">Selected text</label><textarea id="elementText" placeholder="Text for selected element..."></textarea></div>
+   <div class="field"><label>Element colour</label><div class="color-row"><input id="elementColor" type="color" value="#ffffff"><span>Fill / stroke</span></div></div>
+   <div class="field"><div class="range-line"><label for="elementSize">Text size</label><span id="elementSizeValue">42px</span></div><input id="elementSize" type="range" min="14" max="120" value="42"></div>
+   <div class="field"><div class="range-line"><label for="elementWidth">Line width</label><span id="elementWidthValue">6px</span></div><input id="elementWidth" type="range" min="1" max="24" value="6"></div>
+   <button class="small-btn" id="deleteElement">Delete selected element</button>
+   <div class="hint" id="elementStatus">No element selected</div>
+  </div>
+  <div class="divider"></div>
   <div class="group"><div class="group-title">Footer & atmosphere</div>
    <div class="field"><div class="range-line"><label for="fade">Bottom fade strength</label><span id="fadeValue">100%</span></div><input id="fade" type="range" min="55" max="100" value="100"></div>
    <div class="field"><label>Description colour</label><div class="color-row"><input id="descriptionColor" type="color" value="#e4edf5"><span>Footer text</span></div></div>
@@ -73,7 +94,10 @@ const $=id=>document.getElementById(id);
 const canvas=$('preview'),ctx=canvas.getContext('2d');
 const logo=new Image();logo.src='./TMGLOGO%20(1).png';
 let background=null,offsetX=0,offsetY=0;
-const ids=['headline','description','tag','saturation','brightness','contrast','zoom','headlineSize','headlineColor','descriptionColor','fade','showLogo','showFade'];
+const ids=['headline','description','tag','saturation','brightness','contrast','zoom','headlineSize','headlineColor','descriptionColor','fade','showLogo','showFade','tagColor','tagBackground','tagBorder','tagSize','elementText','elementColor','elementSize','elementWidth'];
+let elements=[],selected=-1,dragging=null;
+function addElement(type){const e={type,x:800,y:450,text:type==='text'?'Your text': '',color:'#ffffff',size:42,width:6,w:300,h:150};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
+function syncElementControls(){const e=elements[selected];$('elementStatus').textContent=e?'Selected: '+e.type:'No element selected';$('elementText').value=e&&e.type==='text'?e.text:'';$('elementText').disabled=!e||e.type!=='text';if(e){$('elementColor').value=e.color;$('elementSize').value=e.size;$('elementWidth').value=e.width;$('elementSizeValue').textContent=e.size+'px';$('elementWidthValue').textContent=e.width+'px'}}
 function value(id){return $(id).type==='checkbox'?$(id).checked:$(id).value}
 function wrap(text,maxWidth,font){ctx.font=font;const words=(text||'').trim().split(/\s+/).filter(Boolean);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
 function draw(){
@@ -93,19 +117,27 @@ function draw(){
  const headline=$('headline').value.trim();const size=Number(value('headlineSize'));ctx.fillStyle=value('headlineColor');ctx.font='800 '+size+'px Manrope,Arial';ctx.textBaseline='alphabetic';
  const lines=wrap(headline,1120,'800 '+size+'px Manrope,Arial').slice(0,3);const lineH=size*1.12;const startY=H-245-(lines.length-1)*lineH;
  lines.forEach((line,i)=>ctx.fillText(line,78,startY+i*lineH));
- if(value('tag').trim()){const tag=value('tag').trim().toUpperCase();ctx.font='800 17px Manrope';const tw=ctx.measureText(tag).width+34;ctx.fillStyle='rgba(4,16,28,.68)';ctx.strokeStyle='rgba(190,222,248,.38)';roundRect(ctx,W-78-tw,66,tw,42,8);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tag,W-78-tw/2,87);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+ if(value('tag').trim()){const tag=value('tag').trim().toUpperCase();const tagSize=Number(value('tagSize'));ctx.font='800 '+tagSize+'px Manrope';const tw=ctx.measureText(tag).width+38,th=tagSize+27;const tx=W-78-tw,ty=66;ctx.fillStyle=value('tagBackground');ctx.globalAlpha=.88;roundRect(ctx,tx,ty,tw,th,9);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=value('tagBorder');ctx.globalAlpha=.65;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=value('tagColor');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tag,tx+tw/2,ty+th/2);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+ drawElements();
  if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-117,54,54)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(105,H-90,25,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 15px Manrope';ctx.fillText('TGM',88,H-85)}}
  const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');ctx.font='500 19px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 19px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
 }
+function drawElements(){elements.forEach((e,i)=>{ctx.save();ctx.strokeStyle=e.color;ctx.fillStyle=e.color;ctx.lineWidth=e.width;ctx.lineCap='round';if(e.type==='text'){ctx.font='800 '+e.size+'px Manrope,Arial';ctx.textBaseline='middle';ctx.fillText(e.text||'Text',e.x,e.y)}else if(e.type==='rect'){ctx.strokeRect(e.x-e.w/2,e.y-e.h/2,e.w,e.h)}else{ctx.beginPath();ctx.moveTo(e.x-e.w/2,e.y);ctx.lineTo(e.x+e.w/2,e.y+(e.type==='arrow'?-e.h*.35:0));ctx.stroke();if(e.type==='arrow'){const ex=e.x+e.w/2,ey=e.y-e.h*.35,a=Math.atan2(-e.h*.35,e.w/2),head=25;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-head*Math.cos(a-.55),ey-head*Math.sin(a-.55));ctx.moveTo(ex,ey);ctx.lineTo(ex-head*Math.cos(a+.55),ey-head*Math.sin(a+.55));ctx.stroke()}}if(i===selected){ctx.setLineDash([9,7]);ctx.strokeStyle='#72c3ff';ctx.lineWidth=2;ctx.strokeRect(e.x-e.w/2-12,e.y-e.h/2-12,e.w+24,e.h+24)}ctx.restore()})}
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 ids.forEach(id=>$(id).addEventListener('input',()=>{const out=$(id+'Value');if(out){const unit=id==='headlineSize'?'px':'%';out.textContent=value(id)+unit}draw()}));
+$('addText').addEventListener('click',()=>addElement('text'));$('addArrow').addEventListener('click',()=>addElement('arrow'));$('addLine').addEventListener('click',()=>addElement('line'));$('addRect').addEventListener('click',()=>addElement('rect'));
+$('elementText').addEventListener('input',()=>{const e=elements[selected];if(e&&e.type==='text'){e.text=$('elementText').value;draw()}});
+['elementColor','elementSize','elementWidth'].forEach(id=>$(id).addEventListener('input',()=>{const e=elements[selected];if(e){if(id==='elementColor')e.color=$(id).value;if(id==='elementSize')e.size=Number($(id).value);if(id==='elementWidth')e.width=Number($(id).value);$(id+'Value').textContent=$(id).value+'px';draw()}}));
+$('deleteElement').addEventListener('click',()=>{if(selected>=0){elements.splice(selected,1);selected=-1;syncElementControls();draw()}});
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*900/r.height;let hit=-1;for(let i=elements.length-1;i>=0;i--){const o=elements[i];if(Math.abs(x-o.x)<=Math.max(o.w/2,80)&&Math.abs(y-o.y)<=Math.max(o.h/2,55)){hit=i;break}}selected=hit;if(hit>=0){dragging={x,y,ox:elements[hit].x,oy:elements[hit].y};canvas.setPointerCapture(e.pointerId)}syncElementControls();draw()});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1600/r.width,y=(e.clientY-r.top)*900/r.height,o=elements[selected];if(o){o.x=dragging.ox+x-dragging.x;o.y=dragging.oy+y-dragging.y;draw()}});canvas.addEventListener('pointerup',()=>dragging=null);canvas.addEventListener('pointercancel',()=>dragging=null);
 $('backgroundInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{background=img;offsetX=0;offsetY=0;$('imageName').textContent=file.name;draw();URL.revokeObjectURL(url)};img.onerror=()=>{$('imageName').textContent='Could not load this image';URL.revokeObjectURL(url)};img.src=url});
 logo.onload=draw;
 $('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url)},'image/png')});
-$('resetBtn').addEventListener('click',()=>{background=null;offsetX=0;offsetY=0;ids.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=id==='showLogo'||id==='showFade';else if(el.type==='color')el.value=id==='headlineColor'?'#ffffff':'#e4edf5';else if(el.tagName==='TEXTAREA'||el.type==='text')el.value='';else el.value=({saturation:100,brightness:100,contrast:100,zoom:100,headlineSize:76,fade:88})[id]??el.value});$('headline').value='A clearer view of the stories shaping our world.';$('description').value='Independent coverage. A global perspective.';$('imageName').textContent='No background selected';$('backgroundInput').value='';document.querySelectorAll('[id$="Value"]').forEach(el=>{const input=$(el.id.replace('Value',''));if(input)el.textContent=input.value+(input.id==='headlineSize'?'px':'%')});draw()});
+$('resetBtn').addEventListener('click',()=>{background=null;offsetX=0;offsetY=0;elements=[];selected=-1;syncElementControls();ids.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=id==='showLogo'||id==='showFade';else if(el.type==='color')el.value=id==='headlineColor'?'#ffffff':'#e4edf5';else if(el.tagName==='TEXTAREA'||el.type==='text')el.value='';else el.value=({saturation:100,brightness:100,contrast:100,zoom:100,headlineSize:76,fade:100,tagSize:20,elementSize:42,elementWidth:6})[id]??el.value});$('headline').value='A clearer view of the stories shaping our world.';$('description').value='Independent coverage. A global perspective.';$('imageName').textContent='No background selected';$('backgroundInput').value='';document.querySelectorAll('[id$="Value"]').forEach(el=>{const input=$(el.id.replace('Value',''));if(input)el.textContent=input.value+(input.id==='headlineSize'?'px':'%')});draw()});
 $('centerImage').addEventListener('click',()=>{offsetX=0;offsetY=0;$('zoom').value=100;$('zoomValue').textContent='100%';draw()});
 $('clearText').addEventListener('click',()=>{$('headline').value='';$('description').value='';$('tag').value='';draw()});
-draw();
+draw();syncElementControls();
 })();
 </script>
 </body>
