@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>TGM Studio | News Graphic Editor</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0d0f;--panel:#141619;--panel2:#1b1e22;--line:#292d32;--muted:#9299a2;--text:#f3f4f5;--accent:#e5e5e5;--orange:#e66a32}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25282c 0,#111315 42%,#0b0c0e 100%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:flex;flex-direction:column}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#101214d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px}.mark{width:34px;height:34px;border:1px solid #555;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:-.7px;background:linear-gradient(145deg,#292d31,#111)}.brand-name{font-weight:750;letter-spacing:.04em}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:1px}.top-actions{display:flex;align-items:center;gap:9px}.status{color:#a9b0b8;font-size:12px;margin-right:8px}.btn{border:1px solid #363b41;background:#202429;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:650;transition:.18s}.btn:hover{background:#2b3036;border-color:#555}.btn.primary{background:#eee;color:#111;border-color:#eee}.btn.primary:hover{background:#d5d5d5}.btn.ghost{background:transparent}.workspace{display:grid;grid-template-columns:290px minmax(400px,1fr) 290px;gap:16px;padding:18px;max-width:1800px;width:100%;margin:auto;align-items:start}.panel{background:linear-gradient(160deg,#191c20f2,#121417f5);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 36px #0002}.panel-head{padding:15px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0;color:#c8cdd2}.panel-body{padding:15px;display:grid;gap:16px}.section{display:grid;gap:9px}.section-title{font-size:11px;color:#b6bdc5;font-weight:750;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}.hint{font-size:11px;color:var(--muted)}.field{display:grid;gap:6px}.field label{font-size:11px;color:#aeb5bd}.field input[type=text],.field textarea,.field select,.field input[type=number]{width:100%;background:#0e1012;border:1px solid #30353b;border-radius:7px;padding:9px 10px;color:#f4f4f4;outline:none}.field textarea{resize:vertical;min-height:68px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#858b92}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0;flex:1}.file-button{display:flex;align-items:center;justify-content:center;border:1px dashed #454b52;border-radius:8px;padding:13px;color:#c4cad0;background:#111416;font-size:12px;text-align:center;cursor:pointer}.file-button:hover{border-color:#9299a2;background:#191d20}.file-button input{display:none}.range-row{display:flex;align-items:center;gap:9px}.range-row input{width:100%;accent-color:#ddd}.range-row output{width:36px;text-align:right;color:#cbd0d5;font-size:11px;font-variant-numeric:tabular-nums}.divider{height:1px;background:var(--line)}.stage{min-width:0;display:grid;gap:12px}.stage-top{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0}.stage-top strong{font-size:12px;letter-spacing:.1em;text-transform:uppercase}.stage-top span{color:var(--muted);font-size:11px}.canvas-wrap{padding:18px;background:linear-gradient(145deg,#1a1d21,#101214);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 50px #0004;display:grid;place-items:center;min-height:340px}.canvas-frame{width:100%;max-width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#282c30;box-shadow:0 8px 30px #0007;border-radius:2px}.canvas-frame canvas{display:block;width:100%;height:100%;object-fit:contain}.stage-note{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:0 3px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{padding:10px 8px;background:#101315;border:1px solid #30353a;border-radius:8px;text-align:left;font-size:11px;color:#d7dbe0}.tool:hover{border-color:#777}.tool b{display:block;font-size:17px;margin-bottom:3px;color:#fff}.tool small{color:var(--muted)}.layer-list{display:grid;gap:6px}.layer{display:flex;align-items:center;gap:8px;padding:8px 9px;background:#101315;border:1px solid #2b3035;border-radius:7px;font-size:11px}.layer.active{border-color:#8c9299;background:#202428}.layer span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer button{border:0;background:none;color:#9ca3aa;padding:2px 4px}.layer button:hover{color:white}.color-input{width:35px;height:30px;border:0;background:none;padding:0}.check{display:flex;align-items:center;gap:8px;font-size:11px;color:#c1c7ce}.check input{accent-color:#ddd}.empty{font-size:11px;color:#818991;padding:8px 0}.footer{padding:12px 22px 22px;text-align:center;color:#646b73;font-size:10px;letter-spacing:.08em}.mobile-tabs{display:none}
+@media(max-width:1120px){.workspace{grid-template-columns:260px minmax(350px,1fr)}.right-panel{grid-column:1/-1}.right-panel .panel-body{grid-template-columns:1fr 1fr}.right-panel .panel-head{grid-column:1/-1}}
+@media(max-width:760px){.topbar{padding:0 13px;height:58px}.status{display:none}.top-actions .btn{padding:8px 9px}.workspace{display:flex;flex-direction:column;padding:10px;width:100%}.stage{order:0;width:100%}.left-panel,.right-panel{width:100%}.canvas-wrap{padding:7px;min-height:0}.panel-body{padding:12px}.right-panel .panel-body{grid-template-columns:1fr}.footer{padding-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="mark">TGM</div><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">Newsroom studio</div></div></div>
+ <div class="top-actions"><span class="status" id="saveStatus">All changes are local</span><button class="btn ghost" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn">Export PNG ↗</button></div>
+</header>
+<main class="workspace">
+ <aside class="panel left-panel">
+  <div class="panel-head"><h2>Content & background</h2></div>
+  <div class="panel-body">
+   <section class="section"><div class="section-title">Background image</div>
+    <label class="file-button">＋ Upload background image<input id="backgroundUpload" type="file" accept="image/*"></label>
+    <div class="hint">Use a landscape image. Dragging and cropping controls are available below.</div>
+    <div class="field"><label>Image position · horizontal</label><div class="range-row"><input id="posX" type="range" min="0" max="100" value="50"><output id="posXVal">50%</output></div></div>
+    <div class="field"><label>Image position · vertical</label><div class="range-row"><input id="posY" type="range" min="0" max="100" value="50"><output id="posYVal">50%</output></div></div>
+    <div class="field"><label>Zoom</label><div class="range-row"><input id="zoom" type="range" min="100" max="220" value="100"><output id="zoomVal">100%</output></div></div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Image adjustments</div>
+    <div class="field"><label>Saturation</label><div class="range-row"><input id="saturation" type="range" min="0" max="200" value="100"><output id="saturationVal">100%</output></div></div>
+    <div class="field"><label>Brightness</label><div class="range-row"><input id="brightness" type="range" min="40" max="160" value="100"><output id="brightnessVal">100%</output></div></div>
+    <div class="field"><label>Contrast</label><div class="range-row"><input id="contrast" type="range" min="50" max="180" value="100"><output id="contrastVal">100%</output></div></div>
+    <div class="field"><label>Blur</label><div class="range-row"><input id="blur" type="range" min="0" max="8" value="0"><output id="blurVal">0px</output></div></div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Headline</div>
+    <div class="field"><label>Title</label><textarea id="headline" rows="3" placeholder="Write your news headline">YOUR NEWS HEADLINE</textarea></div>
+    <div class="field"><label>Headline size</label><div class="range-row"><input id="headlineSize" type="range" min="44" max="112" value="78"><output id="headlineSizeVal">78px</output></div></div>
+    <div class="field"><label>Headline colour</label><div class="row"><input class="color-input" id="headlineColor" type="color" value="#ffffff"><span class="hint">White is recommended for contrast.</span></div></div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Bottom branding</div>
+    <label class="file-button">＋ Upload TGM logo<input id="logoUpload" type="file" accept="image/*"></label>
+    <div class="field"><label>Short description</label><textarea id="description" rows="2" placeholder="A short supporting line">Your trusted source for the latest developments.</textarea></div>
+    <div class="field"><label>Description colour</label><div class="row"><input class="color-input" id="descriptionColor" type="color" value="#ffffff"></div></div>
+   </section>
+  </div>
+ </aside>
+ <section class="stage">
+  <div class="stage-top"><strong>Live preview</strong><span>16:9 · 1600 × 900 px</span></div>
+  <div class="canvas-wrap"><div class="canvas-frame"><canvas id="artboard" width="1600" height="900"></canvas></div></div>
+  <div class="stage-note"><span>Preview updates as you edit</span><span>Final export: PNG · 1600 × 900</span></div>
+ </section>
+ <aside class="panel right-panel">
+  <div class="panel-head"><h2>Design elements</h2><span class="hint">Optional</span></div>
+  <div class="panel-body">
+   <section class="section"><div class="section-title">News label</div>
+    <label class="check"><input id="showLabel" type="checkbox"> Show top-right label</label>
+    <div class="field"><label>Label text</label><input id="labelText" type="text" value="BREAKING NEWS" maxlength="28"></div>
+    <div class="row"><div class="field"><label>Label colour</label><input class="color-input" id="labelColor" type="color" value="#bd2929"></div><div class="field"><label>Text colour</label><input class="color-input" id="labelTextColor" type="color" value="#ffffff"></div></div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Add an element</div>
+    <div class="tool-grid">
+     <button class="tool" data-add="text"><b>T</b>Text box<small>Supporting text</small></button>
+     <button class="tool" data-add="arrow"><b>↗</b>Arrow<small>Point to a detail</small></button>
+     <button class="tool" data-add="line"><b>／</b>Line<small>Accent or divider</small></button>
+     <button class="tool" data-add="box"><b>□</b>Text panel<small>Box with text</small></button>
+    </div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Selected element</div>
+    <div id="elementControls" class="empty">Select an element below to edit it.</div>
+   </section>
+   <div class="divider"></div>
+   <section class="section"><div class="section-title">Layers <span id="layerCount" class="hint">0</span></div>
+    <div id="layers" class="layer-list"><div class="empty">No added elements yet.</div></div>
+   </section>
+  </div>
+ </aside>
+</main>
+<div class="footer">THE GLOBAL MEDIAN · TGM NEWSROOM STUDIO</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('artboard'),ctx=canvas.getContext('2d');
+const state={bg:null,logo:null,objects:[],selected:null,drag:null,headline:'YOUR NEWS HEADLINE',description:'Your trusted source for the latest developments.',label:'BREAKING NEWS',showLabel:false,labelColor:'#bd2929',labelTextColor:'#ffffff',headlineColor:'#ffffff',descriptionColor:'#ffffff',headlineSize:78,saturation:100,brightness:100,contrast:100,blur:0,zoom:100,posX:50,posY:50};
+const imageFromFile=(file,cb)=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>cb(img);img.src=reader.result};reader.readAsDataURL(file)};
+const controls=['headline','description','labelText','showLabel','labelColor','labelTextColor','headlineColor','descriptionColor','headlineSize','saturation','brightness','contrast','blur','zoom','posX','posY'];
+controls.forEach(id=>{const el=$(id);if(!el)return;const event=el.type==='range'||el.type==='color'||el.type==='checkbox'?'input':'input';el.addEventListener(event,()=>{const key=({headline:'headline',description:'description',labelText:'label',showLabel:'showLabel',headlineSize:'headlineSize',saturation:'saturation',brightness:'brightness',contrast:'contrast',blur:'blur',zoom:'zoom',posX:'posX',posY:'posY'})[id]||id;state[key]=el.type==='checkbox'?el.checked:el.type==='range'?Number(el.value):el.value;const out=$(id+'Val');if(out)out.textContent=el.value+(id==='blur'?'px':id==='headlineSize'?'px':'%');draw()})});
+$('backgroundUpload').addEventListener('change',e=>imageFromFile(e.target.files[0],img=>{state.bg=img;draw()}));
+$('logoUpload').addEventListener('change',e=>imageFromFile(e.target.files[0],img=>{state.logo=img;draw()}));
+function wrap(text,maxWidth,font){ctx.font=font;const words=String(text||'').split(/\s+/);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+function draw(){
+ const W=1600,H=900;ctx.clearRect(0,0,W,H);
+ if(state.bg){const im=state.bg,scale=Math.max(W/im.width,H/im.height)*state.zoom/100,iw=im.width*scale,ih=im.height*scale;const x=(W-iw)*state.posX/100,y=(H-ih)*state.posY/100;ctx.save();ctx.filter=`saturate(${state.saturation}%) brightness(${state.brightness}%) contrast(${state.contrast}%) blur(${state.blur}px)`;ctx.drawImage(im,x,y,iw,ih);ctx.restore()}else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#41474d');g.addColorStop(.48,'#252a30');g.addColorStop(1,'#111416');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffffff12';for(let i=0;i<12;i++){ctx.beginPath();ctx.arc(180+i*145,160+(i%3)*175,100+(i%4)*22,0,Math.PI*2);ctx.fill()}}
+ // Subtle top vignette and permanent bottom fade
+ const vignette=ctx.createLinearGradient(0,0,0,H);vignette.addColorStop(0,'#00000030');vignette.addColorStop(.45,'#00000000');vignette.addColorStop(1,'#00000000');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+ const fade=ctx.createLinearGradient(0,420,0,H);fade.addColorStop(0,'#08090a00');fade.addColorStop(.28,'#08090a75');fade.addColorStop(1,'#08090af5');ctx.fillStyle=fade;ctx.fillRect(0,390,W,510);
+ // Added design elements are intentionally under the fixed title, label and brand
+ state.objects.forEach(o=>drawObject(o));
+ if(state.showLabel&&state.label.trim()){ctx.save();ctx.font='700 23px Arial';const w=ctx.measureText(state.label.toUpperCase()).width+48;ctx.fillStyle=state.labelColor;roundRect(ctx,W-76-w,62,w,52,5);ctx.fill();ctx.fillStyle=state.labelTextColor;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(state.label.toUpperCase(),W-76-w/2,88);ctx.restore()}
+ ctx.save();ctx.textAlign='left';ctx.textBaseline='top';const titleFont=`800 ${state.headlineSize}px Arial, sans-serif`;const lines=wrap(state.headline,1120,titleFont);ctx.font=titleFont;ctx.fillStyle=state.headlineColor;let y=H-318;lines.slice(0,3).forEach(line=>{ctx.fillText(line,78,y);y+=state.headlineSize*1.12});ctx.restore();
+ // Logo is fixed to the lower left. Text mark is used until the official image is uploaded.
+ ctx.save();if(state.logo){const maxW=86,maxH=62,s=Math.min(maxW/state.logo.width,maxH/state.logo.height);ctx.drawImage(state.logo,78,H-112,state.logo.width*s,state.logo.height*s)}else{ctx.fillStyle='#fff';ctx.font='900 33px Arial';ctx.fillText('TGM',78,H-86);ctx.fillStyle='#ffffffaa';ctx.fillRect(78,H-43,72,2)}ctx.fillStyle=state.descriptionColor;ctx.font='500 20px Arial';ctx.textBaseline='middle';const descLines=wrap(state.description,950,'500 20px Arial');descLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,190,H-83+i*27));ctx.restore();
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawObject(o){ctx.save();ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.width||7;ctx.lineCap='round';ctx.lineJoin='round';if(o.type==='text'||o.type==='box'){if(o.type==='box'){ctx.globalAlpha=.86;roundRect(ctx,o.x,o.y,o.w||380,o.h||110,8);ctx.fill();ctx.globalAlpha=1}ctx.font=`700 ${o.size||40}px Arial`;ctx.fillStyle=o.type==='box'?'#fff':o.color;const lines=wrap(o.text||'TEXT',o.w||500,`700 ${o.size||40}px Arial`);lines.slice(0,4).forEach((line,i)=>ctx.fillText(line,o.x+ (o.type==='box'?20:0),o.y+(o.type==='box'?18:0)+i*(o.size||40)*1.2))}else{ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+(o.w||220),o.y+(o.h||0));if(o.type==='arrow'){const ang=Math.atan2(o.h||0,o.w||220),len=32;ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang-.5),o.y+(o.h||0)-len*Math.sin(ang-.5));ctx.moveTo(o.x+(o.w||220),o.y+(o.h||0));ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang+.5),o.y+(o.h||0)-len*Math.sin(ang+.5))}ctx.stroke()}if(state.selected===o.id){ctx.setLineDash([9,7]);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(o.x-10,o.y-10,(o.w||220)+20,(o.h||70)+20)}ctx.restore()}
+function add(type){const o={id:Date.now()+Math.random(),type,x:250+state.objects.length*28,y:240+state.objects.length*25,w:type==='text'?440:260,h:type==='box'?120:0,text:type==='text'?'Add your text':type==='box'?'TEXT PANEL':'',color:'#ffffff',size:42,width:8};state.objects.push(o);state.selected=o.id;renderLayers();draw();renderControls()}
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.add)));
+function renderLayers(){const root=$('layers');$('layerCount').textContent=state.objects.length;if(!state.objects.length){root.innerHTML='<div class="empty">No added elements yet.</div>';return}root.innerHTML='';[...state.objects].reverse().forEach(o=>{const row=document.createElement('div');row.className='layer'+(state.selected===o.id?' active':'');const name=document.createElement('span');name.textContent=(o.type==='box'?'Text panel':o.type[0].toUpperCase()+o.type.slice(1))+ (o.text?' · '+o.text:'');const choose=document.createElement('button');choose.textContent='Edit';choose.onclick=()=>{state.selected=o.id;renderLayers();renderControls();draw()};const del=document.createElement('button');del.textContent='×';del.onclick=()=>{state.objects=state.objects.filter(x=>x.id!==o.id);state.selected=null;renderLayers();renderControls();draw()};row.append(name,choose,del);root.append(row)})}
+function renderControls(){const root=$('elementControls'),o=state.objects.find(x=>x.id===state.selected);if(!o){root.textContent='Select an element below to edit it.';return}root.innerHTML='';const addField=(label,el)=>{const wrap=document.createElement('div');wrap.className='field';const l=document.createElement('label');l.textContent=label;wrap.append(l,el);root.append(wrap)};if(o.type==='text'||o.type==='box'){const t=document.createElement('textarea');t.value=o.text;t.rows=3;t.addEventListener('input',()=>{o.text=t.value;renderLayers();draw()});addField('Text',t)}const color=document.createElement('input');color.type='color';color.className='color-input';color.value=o.color;color.addEventListener('input',()=>{o.color=color.value;draw()});addField('Colour',color);if(o.type==='text'||o.type==='box'){const size=document.createElement('input');size.type='range';size.min=20;size.max=90;size.value=o.size;size.addEventListener('input',()=>{o.size=Number(size.value);draw()});addField('Text size',size)}const hint=document.createElement('div');hint.className='hint';hint.textContent='Drag this element directly on the preview to reposition it.';root.append(hint);const remove=document.createElement('button');remove.className='btn';remove.textContent='Remove element';remove.onclick=()=>{state.objects=state.objects.filter(x=>x.id!==o.id);state.selected=null;renderLayers();renderControls();draw()};root.append(remove)}
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1600,y:(e.clientY-r.top)/r.height*900}}
+canvas.addEventListener('pointerdown',e=>{const p=canvasPoint(e);const hit=[...state.objects].reverse().find(o=>p.x>=o.x-15&&p.x<=o.x+(o.w||260)+15&&p.y>=o.y-15&&p.y<=o.y+(o.h||80)+15);if(hit){state.selected=hit.id;state.drag={id:hit.id,dx:p.x-hit.x,dy:p.y-hit.y};canvas.setPointerCapture(e.pointerId);renderLayers();renderControls();draw()}});
+canvas.addEventListener('pointermove',e=>{if(!state.drag)return;const p=canvasPoint(e),o=state.objects.find(x=>x.id===state.drag.id);if(o){o.x=p.x-state.drag.dx;o.y=p.y-state.drag.dy;draw()}});
+canvas.addEventListener('pointerup',()=>state.drag=null);canvas.addEventListener('pointercancel',()=>state.drag=null);
+$('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='TGM-News-Graphic.png';a.click();URL.revokeObjectURL(url);$('saveStatus').textContent='PNG exported'},'image/png')});
+$('resetBtn').addEventListener('click',()=>{if(!confirm('Reset this graphic and remove uploaded images and elements?'))return;state.bg=null;state.logo=null;state.objects=[];state.selected=null;state.headline='YOUR NEWS HEADLINE';state.description='Your trusted source for the latest developments.';state.showLabel=false;state.label='BREAKING NEWS';state.saturation=state.brightness=state.contrast=state.zoom=100;state.blur=0;state.posX=state.posY=50;['headline','description','labelText'].forEach(id=>$(id).value=state[id==='labelText'?'label':id]);['showLabel','saturation','brightness','contrast','zoom','blur','posX','posY'].forEach(id=>$(id).value=state[id]);$('showLabel').checked=false;['saturation','brightness','contrast','zoom','posX','posY'].forEach(id=>$(id+'Val').textContent=state[id]+'%');$('blurVal').textContent='0px';renderLayers();renderControls();draw()});
+draw();renderLayers();
+})();
+</script>
+</body>
+</html>
