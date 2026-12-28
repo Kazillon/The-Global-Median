@@ -289,7 +289,7 @@ function draw(){
  lines.forEach((line,i)=>ctx.fillText(line,78,startY+i*lineH));
  if(value('tag').trim()){const tag=value('tag').trim().toUpperCase();const tagSize=Number(value('tagSize'));ctx.font='800 '+tagSize+'px Manrope';const tw=ctx.measureText(tag).width+38,th=tagSize+27;const tx=W-78-tw,ty=66;ctx.fillStyle=value('tagBackground');ctx.globalAlpha=.88;roundRect(ctx,tx,ty,tw,th,9);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=value('tagBorder');ctx.globalAlpha=.65;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=value('tagColor');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tag,tx+tw/2,ty+th/2);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
  drawElements();
- if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-117,54,54)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(105,H-90,25,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 15px Manrope';ctx.fillText('TGM',88,H-85)}}
+ if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-124,68,68)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(112,H-90,32,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 18px Manrope';ctx.fillText('TGM',93,H-84)}}
  const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');const descSize=Number(value('descriptionSize')||19);ctx.font='500 '+descSize+'px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 '+descSize+'px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
  drawBuiltinSelection();
 }
@@ -330,7 +330,7 @@ function builtinBounds(key){
  const size=Number(value('headlineSize')),lines=wrap($('headline').value.trim(),1120,'800 '+size+'px Manrope,Arial').slice(0,3),lh=size*1.12;
  if(key==='headline')return{x:78,y:900-245-lines.length*lh,w:1120,h:Math.max(lh,lines.length*lh)};
  if(key==='tag'){const t=$('tag').value.trim().toUpperCase();if(!t)return null;ctx.font='800 '+Number(value('tagSize')||20)+'px Manrope';const w=ctx.measureText(t).width+38,h=Number(value('tagSize')||20)+27;return{x:1600-78-w,y:66,w,h}}
- if(key==='logo')return{x:78,y:783,w:54,h:54};
+ if(key==='logo')return{x:78,y:776,w:68,h:68};
  if(key==='description')return{x:151,y:790,w:1250,h:48};
  if(key==='fade')return{x:0,y:560,w:1600,h:340};
  return null;
