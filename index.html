@@ -82,6 +82,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1680px
 <input id="headlineSize" type="range" min="48" max="112" value="76">
 <input id="headlineColor" type="color" value="#ffffff">
 <input id="descriptionColor" type="color" value="#e4edf5">
+<input id="descriptionSize" type="range" min="12" max="36" value="19">
 <input id="tagColor" type="color" value="#ffffff">
 <input id="tagBackground" type="color" value="#071a2b">
 <input id="tagBorder" type="color" value="#bedef8">
@@ -93,7 +94,7 @@ const $=id=>document.getElementById(id);
 const canvas=$('preview'),ctx=canvas.getContext('2d');
 const logo=new Image();logo.src='./TMGLOGO%20(1).png';
 let background=null,offsetX=0,offsetY=0;
-const ids=['headline','description','tag','saturation','brightness','contrast','zoom','fade','showLogo','showFade','headlineSize','headlineColor','descriptionColor','tagColor','tagBackground','tagBorder','tagSize'];
+const ids=['headline','description','tag','saturation','brightness','contrast','zoom','fade','showLogo','showFade','headlineSize','headlineColor','descriptionColor','tagColor','tagBackground','tagBorder','tagSize','descriptionSize'];
 let elements=[],selected=-1,dragging=null,activeTarget=null;
 function addElement(type){activeTarget=null;const e={type,x:800,y:450,text:type==='text'?'Your text':'',color:'#ffffff',size:42,width:6,font:'Manrope',rotation:0,w:type==='text'?420:320,h:type==='text'?110:type==='arrow'?70:type==='line'?8:type==='circle'?180:180};elements.push(e);selected=elements.length-1;syncElementControls();draw()}
 function syncElementControls(){const e=elements[selected];$('elementStatus').textContent=activeTarget?'Selected: '+activeTarget:e?'Selected: '+e.type:'Select an element to edit';renderToolbar()}
@@ -119,7 +120,7 @@ function draw(){
  if(value('tag').trim()){const tag=value('tag').trim().toUpperCase();const tagSize=Number(value('tagSize'));ctx.font='800 '+tagSize+'px Manrope';const tw=ctx.measureText(tag).width+38,th=tagSize+27;const tx=W-78-tw,ty=66;ctx.fillStyle=value('tagBackground');ctx.globalAlpha=.88;roundRect(ctx,tx,ty,tw,th,9);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=value('tagBorder');ctx.globalAlpha=.65;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=value('tagColor');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tag,tx+tw/2,ty+th/2);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
  drawElements();
  if(value('showLogo')){if(logo.complete&&logo.naturalWidth){ctx.drawImage(logo,78,H-117,54,54)}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(105,H-90,25,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.font='800 15px Manrope';ctx.fillText('TGM',88,H-85)}}
- const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');ctx.font='500 19px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 19px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
+ const desc=$('description').value.trim();ctx.fillStyle=value('descriptionColor');const descSize=Number(value('descriptionSize')||19);ctx.font='500 '+descSize+'px DM Sans,Arial';ctx.textBaseline='middle';wrap(desc,1250,'500 '+descSize+'px DM Sans,Arial').slice(0,2).forEach((line,i)=>ctx.fillText(line,151,H-91+i*25));ctx.textBaseline='alphabetic';
 }
 function elementBounds(e){return{x:e.x-e.w/2,y:e.y-e.h/2,w:e.w,h:e.h}}
 function rotatePoint(x,y,e,angle){const c=Math.cos(angle),s=Math.sin(angle),dx=x-e.x,dy=y-e.y;return{x:e.x+dx*c-dy*s,y:e.y+dx*s+dy*c}}
@@ -177,8 +178,8 @@ function renderToolbar(){
  if(textTargets.includes(target)){
   html+='<input type="text" data-prop="text" aria-label="Text" value="'+escapeAttr(target==='headline'?$('headline').value:target==='description'?$('description').value:$('tag').value)+'">';
   html+='<input type="color" data-prop="color" aria-label="Text colour" value="'+(target==='headline'?value('headlineColor')||'#ffffff':target==='description'?value('descriptionColor')||'#e4edf5':value('tagColor')||'#ffffff')+'">';
-  html+='<input type="range" data-prop="size" min="12" max="120" value="'+(target==='headline'?value('headlineSize')||76:target==='tag'?value('tagSize')||20:19)+'">';
-  html+='<select data-prop="font"><option>Manrope</option><option>DM Sans</option><option>Arial</option><option>Georgia</option><option>Impact</option></select>';
+  html+='<input type="range" data-prop="size" min="12" max="'+(target==='headline'?120:target==='tag'?30:36)+'" value="'+(target==='headline'?value('headlineSize')||76:target==='tag'?value('tagSize')||20:value('descriptionSize')||19)+'">';
+  if(target==='tag')html+='<input type="color" data-prop="tagBackground" aria-label="Label background" value="'+value('tagBackground')+'"><input type="color" data-prop="tagBorder" aria-label="Label border" value="'+value('tagBorder')+'">';
  }else if(target==='logo'){html+='<button data-action="toggleLogo">'+(value('showLogo')?'Hide logo':'Show logo')+'</button><span class="tool-label">Drag to reposition</span>'}
  else if(target==='fade'){html+='<button data-action="toggleFade">'+(value('showFade')?'Hide fade':'Show fade')+'</button><input type="range" data-prop="fade" min="0" max="100" value="'+value('fade')+'"><span class="tool-label">Strength</span>'}
  else if(e){html+='<input type="color" data-prop="elementColor" value="'+e.color+'"><input type="range" data-prop="elementSize" min="14" max="180" value="'+e.size+'"><input type="range" data-prop="elementWidth" min="1" max="24" value="'+e.width+'">';if(e.type==='text')html+='<input type="text" data-prop="elementText" value="'+escapeAttr(e.text)+'">'}
@@ -189,8 +190,9 @@ $('contextToolbar').addEventListener('input',ev=>{
  const p=ev.target.dataset.prop;if(!p)return;const t=activeTarget,e=elements[selected];
  if(p==='text'&&t){$(t).value=ev.target.value}
  else if(p==='color'&&t){const id=t==='headline'?'headlineColor':t==='description'?'descriptionColor':'tagColor';if(!$(id)){const hidden=document.createElement('input');hidden.type='color';hidden.id=id;hidden.value=ev.target.value;document.body.appendChild(hidden)}$(id).value=ev.target.value}
- else if(p==='size'&&t){const id=t==='headline'?'headlineSize':t==='tag'?'tagSize':null;if(id)$(id).value=ev.target.value}
+ else if(p==='size'&&t){const id=t==='headline'?'headlineSize':t==='tag'?'tagSize':'descriptionSize';$(id).value=ev.target.value}
  else if(p==='fade')$('fade').value=ev.target.value;
+ else if(p==='tagBackground'||p==='tagBorder')$(p).value=ev.target.value;
  else if(e&&p==='elementColor')e.color=ev.target.value;
  else if(e&&p==='elementSize')e.size=Number(ev.target.value);
  else if(e&&p==='elementWidth')e.width=Number(ev.target.value);
