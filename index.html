@@ -261,7 +261,7 @@ body:after{
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const canvas=$('preview'),ctx=canvas.getContext('2d');
+const canvas=$('preview');let ctx=canvas.getContext('2d');
 const logo=new Image();logo.src='./TMGLOGO%20(1).png';
 let background=null,offsetX=0,offsetY=0;
 const ids=['headline','description','tag','saturation','brightness','contrast','zoom','fade','showLogo','showFade','headlineSize','headlineColor','descriptionColor','tagColor','tagBackground','tagBorder','tagSize','descriptionSize'];
@@ -447,9 +447,8 @@ function formatBytes(bytes){if(!Number.isFinite(bytes)||bytes<=0)return 'Unavail
 function exportMime(){return formatSelect.value}
 function updateExportControls(){const jpeg=formatSelect.value!=='image/png';$('qualitySetting').style.opacity=jpeg?'1':'.42';qualityInput.disabled=!jpeg;$('qualityValue').textContent=qualityInput.value+'%';}
 formatSelect.addEventListener('change',updateExportControls);resolutionSelect.addEventListener('change',updateExportControls);qualityInput.addEventListener('input',updateExportControls);
-function renderExport(download){const width=Number(resolutionSelect.value),height=Math.round(width*9/16),mime=exportMime(),quality=Number(qualityInput.value)/100;const oldWidth=canvas.width,oldHeight=canvas.height;
- canvas.width=width;canvas.height=height;ctx.setTransform(width/1600,0,0,height/900,0,0);draw();ctx.setTransform(1,0,0,1,0,0);
- canvas.toBlob(blob=>{canvas.width=oldWidth;canvas.height=oldHeight;draw();if(!blob){$('exportEstimate').textContent='Export unavailable';return}
+function renderExport(download){const width=Number(resolutionSelect.value),height=Math.round(width*9/16),mime=exportMime(),quality=Number(qualityInput.value)/100;const exportCanvas=document.createElement('canvas'),previewCtx=ctx;exportCanvas.width=width;exportCanvas.height=height;ctx=exportCanvas.getContext('2d');ctx.setTransform(width/1600,0,0,height/900,0,0);draw();ctx=previewCtx;
+ exportCanvas.toBlob(blob=>{if(!blob){$('exportEstimate').textContent='Export unavailable';return}
   $('exportEstimate').textContent=formatBytes(blob.size);
   if(download){const url=URL.createObjectURL(blob),a=document.createElement('a'),ext=mime==='image/jpeg'?'jpg':mime==='image/webp'?'webp':'png';a.href=url;a.download='TGM-News-Graphic-'+width+'x'+height+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
  },mime,mime==='image/png'?undefined:quality);
@@ -458,11 +457,13 @@ const exportPanel=$('exportSettings'),exportTrigger=$('exportBtn');
 function setExportOpen(open){exportPanel.classList.toggle('open',open);exportTrigger.setAttribute('aria-expanded',String(open));}
 exportTrigger.addEventListener('click',()=>{const open=!exportPanel.classList.contains('open');setExportOpen(open);if(open)renderExport(false)});
 $('downloadExport').addEventListener('click',()=>{renderExport(true);setExportOpen(false)});
+let estimateTimer=null;
+function scheduleEstimate(){clearTimeout(estimateTimer);estimateTimer=setTimeout(()=>{if(exportPanel.classList.contains('open'))renderExport(false)},220)}
 document.addEventListener('pointerdown',e=>{if(!exportPanel.contains(e.target)&&!exportTrigger.contains(e.target))setExportOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setExportOpen(false)});
 formatSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
 resolutionSelect.addEventListener('change',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
-qualityInput.addEventListener('input',()=>{updateExportControls();if(exportPanel.classList.contains('open'))renderExport(false)});
+qualityInput.addEventListener('input',()=>{updateExportControls();scheduleEstimate()});
 updateExportControls();
 function presetBackgroundData(){
  if(!background)return Promise.resolve(null);
