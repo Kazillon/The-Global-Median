@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
-<title>TGM Studio | News Graphic Editor</title>
+<title>The Global Median | Newsroom Studio</title>
+<link rel="icon" type="image/png" href="./TMGLOGO%20(1).png">
+<link rel="apple-touch-icon" href="./TMGLOGO%20(1).png">
 <style>
 :root{color-scheme:dark;--bg:#0c0d0f;--panel:#141619;--panel2:#1b1e22;--line:#292d32;--muted:#9299a2;--text:#f3f4f5;--accent:#e5e5e5;--orange:#e66a32}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25282c 0,#111315 42%,#0b0c0e 100%);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
@@ -12,15 +14,70 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.a
 @media(max-width:1120px){.workspace{grid-template-columns:260px minmax(350px,1fr)}.right-panel{grid-column:1/-1}.right-panel .panel-body{grid-template-columns:1fr 1fr}.right-panel .panel-head{grid-column:1/-1}}
 @media(max-width:760px){.topbar{padding:0 13px;height:58px}.status{display:none}.top-actions .btn{padding:8px 9px}.workspace{display:flex;flex-direction:column;padding:10px;width:100%}.stage{order:0;width:100%}.left-panel,.right-panel{width:100%}.canvas-wrap{padding:7px;min-height:0}.panel-body{padding:12px}.right-panel .panel-body{grid-template-columns:1fr}.footer{padding-bottom:16px}}
 :root{--bg:#07111f;--line:rgba(154,195,239,.16);--muted:#91a9c5;--text:#f2f7ff;--accent:#70baff}body{background:radial-gradient(ellipse at 50% -25%,#173d68 0,#0a1b30 42%,#050b14 100%);overflow-x:hidden}#starfield{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.8}.topbar{background:rgba(7,17,31,.58);border-bottom:1px solid #9bc9ff20;backdrop-filter:blur(24px) saturate(150%);padding-right:300px}.mark{border:1px solid #7dbfff55;background:linear-gradient(145deg,#2b6ca5aa,#102a49aa);box-shadow:inset 0 1px #ffffff24}.panel,.canvas-wrap{background:linear-gradient(145deg,rgba(20,47,77,.68),rgba(7,19,34,.76));border:1px solid rgba(164,207,250,.16);backdrop-filter:blur(24px) saturate(145%);box-shadow:0 18px 55px #0004,inset 0 1px #ffffff0b;border-radius:17px}.panel-head{border-color:#a4cffa20}.panel-head h2,.section-title{color:#d9eaff}.field input[type=text],.field textarea,.field select,.field input[type=number]{background:#030d1999;border:1px solid #9bc7f32e;border-radius:10px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#70baff;box-shadow:0 0 0 3px #70baff18}.btn{background:#1e406399;border:1px solid #9acafa38;border-radius:999px;backdrop-filter:blur(12px)}.btn:hover{background:#33649496;border-color:#7abfff88}.btn.primary{background:linear-gradient(135deg,#8bd0ff,#438fe0);border-color:#a8dcff;color:#061426;box-shadow:0 6px 22px #318cdd42}.file-button,.tool,.layer{background:#04101e80;border-color:#99c7f62b;border-radius:11px}.file-button:hover,.tool:hover{border-color:#70baff88;background:#1b4167aa}.layer.active{border-color:#70baff;background:#1b4770aa}.range-row input,.check input,.pref input{accent-color:#70baff}.canvas-wrap{padding:20px}.canvas-frame{border-radius:10px;box-shadow:0 18px 60px #0008,0 0 0 1px #b4dcff20}.stage-top strong{color:#e0efff}.stage-top span,.stage-note{color:#91a9c5}.footer{color:#6f8eaf}.dynamic-island{position:fixed;top:13px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;padding:7px 9px 7px 13px;border:1px solid #a5d5ff35;border-radius:999px;background:linear-gradient(135deg,#173554d1,#061222d1);box-shadow:0 12px 40px #0006,inset 0 1px #ffffff20;backdrop-filter:blur(28px) saturate(170%);transition:.25s}.island-brand{display:flex;align-items:center;gap:8px;color:#e8f5ff;font-size:11px;font-weight:750;letter-spacing:.08em;white-space:nowrap}.island-dot{width:7px;height:7px;border-radius:50%;background:#79c4ff;box-shadow:0 0 12px #69baff}.island-actions{display:flex;align-items:center;gap:5px}.island-btn{border:1px solid transparent;background:transparent;color:#d7ebff;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:650;white-space:nowrap;transition:.2s}.island-btn:hover{background:#8bcaff20;border-color:#9bd2ff30}.island-btn.export{background:linear-gradient(135deg,#8bd0ff,#438fe0);color:#061426;padding-inline:13px}.island-sep{height:18px;width:1px;background:#b6d9ff24;margin:0 2px}.settings-pop{position:fixed;right:22px;top:66px;z-index:19;width:270px;padding:16px;border:1px solid #a5d5ff30;border-radius:16px;background:#08182be0;backdrop-filter:blur(28px);box-shadow:0 20px 60px #0008;display:none}.settings-pop.open{display:grid;gap:14px;animation:popin .2s ease}.settings-pop h3{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#dceeff}.pref{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c7dbef;font-size:12px}.pref select{background:#102b48;color:#eaf5ff;border:1px solid #6ca9df55;border-radius:8px;padding:6px}@keyframes popin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:760px){.topbar{padding-right:13px;padding-top:54px;height:104px;align-items:flex-start}.dynamic-island{top:8px;max-width:calc(100vw - 18px);gap:3px;padding:5px 7px 5px 10px}.island-brand{font-size:9px}.island-btn{padding:6px 8px;font-size:10px}.settings-pop{right:10px;top:60px}.top-actions{margin-top:6px}}@media(prefers-reduced-motion:reduce){.dynamic-island,.island-btn{transition:none}}</style>
+
+<style id="tgm-polish">
+:root{--line:rgba(156,196,235,.14);--muted:#91a7c0;--text:#edf5ff;--accent:#78bfff}
+*{scrollbar-color:#315579 #081525;scrollbar-width:thin}
+body{background:radial-gradient(ellipse at 50% -28%,#1a4774 0,#0b2038 38%,#050d18 82%);color:#edf5ff}
+#starfield{z-index:0;opacity:.55}
+.app{position:relative;z-index:1}
+.topbar{height:78px;padding:0 30px 0 32px;padding-right:30px;background:rgba(5,16,30,.72);border-bottom:1px solid rgba(164,207,250,.13);z-index:10}
+.brand{gap:14px}
+.mark{width:48px;height:48px;border-radius:13px;overflow:hidden;display:grid;place-items:center;background:rgba(8,26,46,.85);border:1px solid rgba(133,194,247,.32);box-shadow:0 8px 26px #0004,inset 0 1px #ffffff18}
+.mark img{width:42px!important;height:42px!important;object-fit:contain}
+.brand-name{font-size:15px;letter-spacing:.075em;font-weight:800}
+.brand-sub{font-size:10px;letter-spacing:.2em;color:#8faac7;margin-top:3px}
+.top-meta{margin-left:auto}
+.status{font-size:10px;letter-spacing:.15em;color:#7694b4}
+.dynamic-island{top:15px;padding:7px 9px 7px 15px;background:rgba(7,22,40,.82);border-color:rgba(155,205,250,.24);box-shadow:0 12px 40px #0005,inset 0 1px #ffffff1c}
+.island-brand{font-size:10px;letter-spacing:.12em}
+.island-btn{font-size:11px;padding:8px 12px}
+.workspace{grid-template-columns:minmax(285px,320px) minmax(480px,1fr) minmax(285px,320px);gap:20px;padding:24px 26px 30px;max-width:1920px}
+.panel{border-radius:15px;background:linear-gradient(155deg,rgba(17,43,70,.82),rgba(7,20,36,.86));border-color:rgba(154,199,240,.16);box-shadow:0 18px 52px #0003,inset 0 1px #ffffff0c}
+.panel-head{padding:17px 19px;background:rgba(255,255,255,.018)}
+.panel-head h2{font-size:11px;letter-spacing:.15em}
+.panel-body{padding:18px;gap:19px}
+.section{gap:11px}
+.section-title{font-size:10px;letter-spacing:.13em;color:#b9d6f2}
+.field label,.check{font-size:11px;color:#9eb5cf}
+.hint{font-size:10px;line-height:1.6;color:#7894b3}
+.field input[type=text],.field textarea,.field select,.field input[type=number]{background:rgba(3,13,25,.72);border-color:rgba(142,190,235,.2);border-radius:9px;padding:10px 12px;color:#f1f7ff}
+.field textarea{line-height:1.55}
+.file-button{padding:14px;border-radius:10px;background:rgba(3,14,27,.55);border-color:rgba(135,190,240,.27);color:#c6ddf5}
+.range-row{gap:12px}
+.range-row input{accent-color:#7fc5ff}
+.range-row output{color:#b7d0e9}
+.divider{background:rgba(156,196,235,.13)}
+.canvas-wrap{padding:22px;background:linear-gradient(145deg,rgba(20,50,80,.58),rgba(5,17,31,.7));border-radius:18px;min-height:0;border-color:rgba(157,202,244,.17);box-shadow:0 18px 55px #0004,inset 0 1px #ffffff0b}
+.canvas-frame{border-radius:8px;box-shadow:0 20px 60px #0008,0 0 0 1px rgba(179,218,255,.2)}
+.stage{gap:14px}
+.stage-top{padding:0 3px}
+.stage-top strong{font-size:11px;letter-spacing:.16em;color:#d9eaff}
+.stage-top span,.stage-note{font-size:10px;color:#7995b4}
+.stage-note{padding:0 4px}
+.tool-grid{gap:9px}
+.tool{min-height:76px;padding:12px;border-radius:10px;background:rgba(4,17,31,.64);border-color:rgba(145,192,237,.17);transition:background .18s,border-color .18s,transform .18s}
+.tool:hover{transform:translateY(-2px);background:rgba(30,72,112,.48);border-color:#75baff80}
+.tool b{font-size:19px;color:#8dcaff}
+.tool small{display:block;margin-top:3px;font-size:10px;color:#819dbb}
+.layer{border-radius:9px;background:rgba(3,14,27,.6)}
+.layer.active{background:rgba(35,83,129,.42);border-color:#70baff}
+.btn{border-radius:10px}
+.settings-pop{top:72px;background:rgba(5,20,37,.94);border-color:#8fc7f638}
+.footer{position:relative;z-index:1;padding:14px 20px 22px;color:#577493;font-size:9px;letter-spacing:.18em}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(250px,300px) minmax(350px,1fr);padding:18px}.right-panel{grid-column:1/-1}}
+@media(max-width:760px){.topbar{height:112px;padding:60px 14px 8px;align-items:flex-end}.brand{gap:9px}.mark{width:38px;height:38px}.mark img{width:34px!important;height:34px!important}.brand-name{font-size:12px}.top-meta{display:none}.dynamic-island{top:8px}.workspace{padding:12px;gap:14px}.canvas-wrap{padding:8px}.settings-pop{top:60px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
-<div class="dynamic-island"><div class="island-brand"><span class="island-dot"></span><span>TGM STUDIO</span></div><div class="island-sep"></div><div class="island-actions"><button class="island-btn" id="settingsBtn">Preferences</button><button class="island-btn export" id="islandExport">Export PNG ↓</button></div></div>
+<div class="dynamic-island"><div class="island-brand"><span class="island-dot"></span><span>TGM STUDIO</span></div><div class="island-sep"></div><div class="island-actions"><button class="island-btn" id="settingsBtn">Preferences</button><button class="island-btn" id="resetBtn">Reset</button><button class="island-btn export" id="islandExport">Export PNG ↓</button></div></div>
 <div class="settings-pop" id="settingsPop"><h3>Site preferences</h3><label class="pref"><span>Shooting stars</span><input id="prefStars" type="checkbox" checked></label><label class="pref"><span>Reduce motion</span><input id="prefMotion" type="checkbox"></label><label class="pref"><span>Preview background</span><select id="prefBackdrop"><option value="glass">Blue glass</option><option value="midnight">Midnight</option></select></label><div class="hint">Preferences are saved on this device.</div></div>
 <div class="app">
 <header class="topbar">
- <div class="brand"><div class="mark"><img src="./TMGLOGO.png" alt="TGM" style="width:27px;height:27px;object-fit:contain"></div><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">Newsroom studio</div></div></div>
- <div class="top-actions"><span class="status" id="saveStatus">All changes are local</span><button class="btn ghost" id="resetBtn">Reset</button><button class="btn primary" id="exportBtn">Export PNG ↗</button></div>
+ <div class="brand"><div class="mark"><img src="./TMGLOGO%20(1).png" alt="The Global Median logo"></div><div><div class="brand-name">THE GLOBAL MEDIAN</div><div class="brand-sub">Newsroom studio</div></div></div>
+ <div class="top-meta"><span class="status" id="saveStatus">LOCAL WORKSPACE</span></div>
 </header>
 <main class="workspace">
  <aside class="panel left-panel">
@@ -110,7 +167,7 @@ function draw(){
  if(state.showLabel&&state.label.trim()){ctx.save();ctx.font='700 23px Arial';const w=ctx.measureText(state.label.toUpperCase()).width+48;ctx.fillStyle=state.labelColor;roundRect(ctx,W-76-w,62,w,52,5);ctx.fill();ctx.fillStyle=state.labelTextColor;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(state.label.toUpperCase(),W-76-w/2,88);ctx.restore()}
  ctx.save();ctx.textAlign='left';ctx.textBaseline='top';const titleFont=`800 ${state.headlineSize}px Arial, sans-serif`;const lines=wrap(state.headline,1120,titleFont);ctx.font=titleFont;ctx.fillStyle=state.headlineColor;let y=H-318;lines.slice(0,3).forEach(line=>{ctx.fillText(line,78,y);y+=state.headlineSize*1.12});ctx.restore();
  // Logo is fixed to the lower left. Text mark is used until the official image is uploaded.
- ctx.save();if(state.logo){const maxW=86,maxH=62,s=Math.min(maxW/state.logo.width,maxH/state.logo.height);ctx.drawImage(state.logo,78,H-112,state.logo.width*s,state.logo.height*s)}else{ctx.fillStyle='#fff';ctx.font='900 33px Arial';ctx.fillText('TGM',78,H-86);ctx.fillStyle='#ffffffaa';ctx.fillRect(78,H-43,72,2)}ctx.fillStyle=state.descriptionColor;ctx.font='500 20px Arial';ctx.textBaseline='middle';const descLines=wrap(state.description,950,'500 20px Arial');descLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,190,H-83+i*27));ctx.restore();
+ ctx.save();if(state.logo){const maxW=150,maxH=100,s=Math.min(maxW/state.logo.width,maxH/state.logo.height);ctx.drawImage(state.logo,78,H-112,state.logo.width*s,state.logo.height*s)}else{ctx.fillStyle='#fff';ctx.font='900 33px Arial';ctx.fillText('TGM',78,H-86);ctx.fillStyle='#ffffffaa';ctx.fillRect(78,H-43,72,2)}ctx.fillStyle=state.descriptionColor;ctx.font='500 20px Arial';ctx.textBaseline='middle';const descLines=wrap(state.description,950,'500 20px Arial');descLines.slice(0,2).forEach((line,i)=>ctx.fillText(line,258,H-83+i*27));ctx.restore();
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function drawObject(o){ctx.save();ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.width||7;ctx.lineCap='round';ctx.lineJoin='round';if(o.type==='text'||o.type==='box'){if(o.type==='box'){ctx.globalAlpha=.86;roundRect(ctx,o.x,o.y,o.w||380,o.h||110,8);ctx.fill();ctx.globalAlpha=1}ctx.font=`700 ${o.size||40}px Arial`;ctx.fillStyle=o.type==='box'?'#fff':o.color;const lines=wrap(o.text||'TEXT',o.w||500,`700 ${o.size||40}px Arial`);lines.slice(0,4).forEach((line,i)=>ctx.fillText(line,o.x+ (o.type==='box'?20:0),o.y+(o.type==='box'?18:0)+i*(o.size||40)*1.2))}else{ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+(o.w||220),o.y+(o.h||0));if(o.type==='arrow'){const ang=Math.atan2(o.h||0,o.w||220),len=32;ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang-.5),o.y+(o.h||0)-len*Math.sin(ang-.5));ctx.moveTo(o.x+(o.w||220),o.y+(o.h||0));ctx.lineTo(o.x+(o.w||220)-len*Math.cos(ang+.5),o.y+(o.h||0)-len*Math.sin(ang+.5))}ctx.stroke()}if(state.selected===o.id){ctx.setLineDash([9,7]);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(o.x-10,o.y-10,(o.w||220)+20,(o.h||70)+20)}ctx.restore()}
@@ -126,7 +183,7 @@ $('exportBtn').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blo
 $('resetBtn').addEventListener('click',()=>{if(!confirm('Reset this graphic and remove uploaded images and elements?'))return;state.bg=null;state.logo=null;state.objects=[];state.selected=null;state.headline='YOUR NEWS HEADLINE';state.description='Your trusted source for the latest developments.';state.showLabel=false;state.label='BREAKING NEWS';state.saturation=state.brightness=state.contrast=state.zoom=100;state.blur=0;state.posX=state.posY=50;['headline','description','labelText'].forEach(id=>$(id).value=state[id==='labelText'?'label':id]);['showLabel','saturation','brightness','contrast','zoom','blur','posX','posY'].forEach(id=>$(id).value=state[id]);$('showLabel').checked=false;['saturation','brightness','contrast','zoom','posX','posY'].forEach(id=>$(id+'Val').textContent=state[id]+'%');$('blurVal').textContent='0px';renderLayers();renderControls();draw()});
 draw();renderLayers();
 
- const defaultLogo=new Image();defaultLogo.onload=()=>{state.logo=defaultLogo;draw()};defaultLogo.src='./TMGLOGO.png';
+ const defaultLogo=new Image();defaultLogo.onload=()=>{state.logo=defaultLogo;draw()};defaultLogo.src='./TMGLOGO%20(1).png';
  const sc=$('starfield'),sx=sc.getContext('2d');let stars=[],enabled=true,reduced=false;
  function resize(){const d=Math.min(devicePixelRatio||1,2);sc.width=innerWidth*d;sc.height=innerHeight*d;sx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.max(5,Math.floor(innerWidth/190))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.7,v:2+Math.random()*3,l:35+Math.random()*85,w:Math.random()*240}))}
  function animate(){sx.clearRect(0,0,innerWidth,innerHeight);if(enabled&&!reduced)stars.forEach(s=>{s.w--;if(s.w<=0){s.x+=s.v*1.5;s.y+=s.v*.65;const g=sx.createLinearGradient(s.x-s.l,s.y-s.l*.42,s.x,s.y);g.addColorStop(0,'#5faeff00');g.addColorStop(1,'#c2e5ffdc');sx.strokeStyle=g;sx.lineWidth=1.3;sx.beginPath();sx.moveTo(s.x-s.l,s.y-s.l*.42);sx.lineTo(s.x,s.y);sx.stroke();if(s.x>innerWidth+100||s.y>innerHeight+50){s.x=-Math.random()*innerWidth*.4;s.y=Math.random()*innerHeight*.55;s.w=90+Math.random()*250}}});requestAnimationFrame(animate)}
